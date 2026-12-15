@@ -3,7 +3,7 @@ layout: page
 bodyClassName: news-article
 title: Northwest Vipers announce City Of Derry RFC as 2027 Home Ground
 subtitle: We are back at City of Derry RFC!
-squad:
+squad: false
 tags:
 - "news"
 - "senior-kitted"
