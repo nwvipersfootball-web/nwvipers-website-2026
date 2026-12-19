@@ -1,0 +1,106 @@
+/* Learn page diagrams (inline SVGs in _includes/diagrams) */
+
+.diagram {
+    margin: var(--core--spacing-xl) 0 var(--core--spacing-2xl);
+
+    figcaption {
+        margin-top: var(--core--spacing-sm);
+        font-size: .9rem;
+        color: var(--core--color-ui-neutral-n070);
+    }
+}
+
+/* The field is drawn far wider than the viewBox. The svg fills the content width and its height is
+   capped (inline max-height), so on wide screens the illustration stays centred at its natural size
+   and the extra field fills the sides. On narrow screens the whole thing scales down, never clipped. */
+.diagram__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: var(--core--shape-radius-lg);
+    font-family: inherit;
+
+    .dg-field { fill: oklch(0.27 0.05 150); }
+    .dg-yard { stroke: oklch(1 0 0 / .12); stroke-width: 1.5; }
+    .dg-los { stroke: oklch(1 0 0 / .55); stroke-width: 2; stroke-dasharray: 6 5; }
+
+    .dg-note,
+    .dg-side {
+        fill: oklch(1 0 0 / .6);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .08em;
+    }
+    .dg-side { font-size: 12px; }
+    .dg-side--off { fill: var(--core--color-ui-neutral-n099); }
+    .dg-side--def { fill: var(--core--color-ui-secondary-s090); }
+
+    g text {
+        font-size: 12px;
+        font-weight: 700;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+    .dg-off circle { fill: var(--core--color-ui-primary-p060); stroke: oklch(1 0 0 / .85); stroke-width: 2; }
+    .dg-off text { fill: #fff; }
+    .dg-def circle { fill: oklch(0.2 0 0); stroke: var(--core--color-ui-secondary-s090); stroke-width: 2.5; }
+    .dg-def text { fill: var(--core--color-ui-secondary-s090); }
+
+    .dg-route { fill: none; stroke: var(--core--color-ui-secondary-s090); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .dg-arrowhead { fill: var(--core--color-ui-secondary-s090); }
+    .dg-route-label { fill: #fff; font-size: 13px; font-weight: 600; dominant-baseline: central; }
+    .dg-route-num { fill: var(--core--color-ui-secondary-s090); font-weight: 800; }
+}
+
+/* Phones: the diagram scales down to about 70%, so enlarge the text to keep it readable */
+@media (max-width: 600px) {
+    .diagram {
+        margin-inline: calc(var(--core--spacing-md) * -0.5);
+    }
+    .diagram__svg {
+        g text { font-size: 15px; }
+        .dg-side { font-size: 14px; }
+        .dg-route-label { font-size: 16px; }
+    }
+}
+
+/* Route tree yard lines: faint every yard, solid every 5 */
+.diagram__svg {
+    .dg-yard--minor { stroke: oklch(1 0 0 / .07); stroke-width: 1; }
+    .dg-yard--major { stroke: oklch(1 0 0 / .3); stroke-width: 2; }
+}
+
+/* The ball on the route tree's line of scrimmage */
+.diagram__svg {
+    .dg-ball ellipse { fill: oklch(0.48 0.11 50); stroke: oklch(0.3 0.06 50); stroke-width: 1.5; }
+    .dg-ball__lace { stroke: #fff; stroke-width: 1.5; stroke-linecap: round; }
+}
+
+/* Formation variants: three small diagrams in a row, stacked on narrow screens */
+.diagram-set {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--core--spacing-lg);
+    margin: var(--core--spacing-xl) 0 var(--core--spacing-2xl);
+
+    .diagram {
+        margin: 0;
+    }
+    figcaption strong {
+        display: block;
+        color: var(--core--color-ui-neutral-n099);
+        font-size: 1rem;
+    }
+    /* Shown at about a third of the size, so the labels are drawn bigger */
+    .diagram__svg {
+        g text { font-size: 14px; }
+        .dg-note { font-size: 13px; }
+    }
+}
+
+@container contentWrap (max-width: 600px) {
+    .diagram-set {
+        grid-template-columns: 1fr;
+    }
+}

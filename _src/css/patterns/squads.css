@@ -1,70 +1,97 @@
-section.squads {
-    padding: var(--core--spacing-4xl) 0;
-    background-color: oklch(from var(--core--color-ui-tertiary-t010) l c h / 0.25);
-    h2 {
-        font: var(--sem--typo-headline-sm);
-    }
+/* Squads landing page */
+
+.squads__intro p {
+    max-width: 70ch;
+    margin: 0;
+    font: var(--sem--typo-body-lg);
+    color: var(--core--color-ui-neutral-n099);
+}
+
+.squads__group__text {
+    max-width: 70ch;
+    margin: 0 0 var(--core--spacing-xl);
 }
 
 .squads__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--core--spacing-3xl);
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    gap: var(--core--spacing-xl);
 }
 
-.squads__grid__item {
+.squads__card {
     display: flex;
-    flex-direction: row;
-    align-items: end;
-    justify-content: center;
-    height: 320px;
-    min-width: 45%;
-    text-align: center;
-    color: var(--core--color-ui-secondary-s090);
+    flex-direction: column;
+    overflow: hidden;
+    /* Same border as the news cards and fixture rows (the link flourish draws it) */
+    --flourish-border: var(--core--color-ui-neutral-n030);
+    color: var(--core--color-ui-neutral-n099);
     text-decoration: none;
     background-color: oklch(from var(--core--color-ui-tertiary-t010) l c h / 0.25);
     border-radius: var(--core--shape-radius-2xl) 0 var(--core--shape-radius-2xl) 0;
-    overflow: hidden;
 }
 
-.squads__grid__item__header {
-    height: 100%;
+.squads__card__image {
+    display: block;
+    float: none;
     width: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    margin: 0;
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform .3s ease;
 }
 
-.squads__grid__item__content {
-    width: 100%;
-    padding: var(--core--spacing-2xl);
-    text-align: start;
+.squads__card:hover .squads__card__image {
+    transform: scale(1.03);
+}
+
+.squads__card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--core--spacing-sm);
+    padding: var(--core--spacing-xl);
+
     h3 {
-        padding: 0;
         margin: 0;
+        padding: 0;
+        color: var(--core--color-ui-secondary-s090);
+        font: var(--sem--typo-title-lg);
+        font-weight: 700;
     }
+
     p {
-        color: var(--core--color-ui-neutral-n099);
-        padding: 0;
         margin: 0;
+        padding: 0;
     }
 }
 
-@container contentWrap (max-width: 860px) {
+.squads__card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: auto !important;
+    padding-top: var(--core--spacing-md) !important;
+    font-weight: 600;
+}
+
+.squads__card__more {
+    color: var(--core--color-ui-secondary-s090);
+}
+
+.squads__card:hover .squads__card__more {
+    text-decoration: underline;
+}
+
+.squads__fees {
+    margin-top: var(--core--spacing-3xl);
+
+    p {
+        max-width: 70ch;
+    }
+}
+
+@container contentWrap (max-width: 700px) {
     .squads__grid {
         grid-template-columns: 1fr;
-    }
-
-    .squads__grid__item {
-        height: 180px;
-    }
-
-    .squads__grid__item__header {
-        width: 50%;
     }
 }

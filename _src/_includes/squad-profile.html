@@ -1,0 +1,79 @@
+{%- comment -%}
+  Squad page body, filled from the page's front matter:
+    intro:   list of paragraphs (the first is shown larger)
+    facts:   [{ value, label }]
+    join:    { training, games, bring, fees, note }   (any can be left out; "TBC" shows as to be confirmed)
+    extra:   { title, text }                          optional box (e.g. rec flag)
+    coaches: [{ role, name }]
+    history: [{ year, title, text }], newest first
+    learn:   link to a Learn page
+  The gallery and fixtures follow from the page layout.
+{%- endcomment -%}
+{%- for para in intro %}
+<p{% if forloop.first %} class="profile__lead"{% endif %}>{{ para }}</p>
+{%- endfor %}
+
+{%- if facts %}
+<dl class="profile__facts">
+    {%- for fact in facts %}
+    <div class="profile__fact"><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+    {%- endfor %}
+</dl>
+{%- endif %}
+
+{%- if learn %}
+<p><a href="{{ learn.url }}">{{ learn.text }} →</a></p>
+{%- endif %}
+
+<aside class="profile__cta squad__join" id="join">
+    <h2>Join {{ title }}</h2>
+    <dl class="squad__join__details">
+        {%- assign rows = 'training,games,bring,fees' | split: ',' %}
+        {%- for key in rows %}
+        {%- assign value = join[key] %}
+        {%- if value %}
+        <div>
+            <dt>{% case key %}{% when 'training' %}Training{% when 'games' %}Games{% when 'bring' %}What to bring{% when 'fees' %}Fees{% endcase %}</dt>
+            <dd>{% if value == 'TBC' %}<span class="squad__tbc">To be confirmed</span>{% else %}{{ value }}{% endif %}</dd>
+        </div>
+        {%- endif %}
+        {%- endfor %}
+    </dl>
+    {%- if join.note %}<p>{{ join.note }}</p>{% endif %}
+    <p class="profile__cta__buttons">
+        <a class="button" href="{{ email.join }}">Get in touch</a>
+        <a class="button button--secondary" href="/schedule/?squad={{ squad }}">{{ title }} fixtures</a>
+    </p>
+</aside>
+
+{%- if extra %}
+<aside class="squad__extra">
+    <h2>{{ extra.title }}</h2>
+    {%- for para in extra.text %}
+    <p>{{ para }}</p>
+    {%- endfor %}
+</aside>
+{%- endif %}
+
+{%- if coaches %}
+<h2 id="coaches">Coaches</h2>
+<ul class="about__officers squad__coaches">
+    {%- for person in coaches %}
+    <li class="about__officer"><span class="about__role">{{ person.role }}</span><span class="about__name">{{ person.name }}</span></li>
+    {%- endfor %}
+</ul>
+{%- endif %}
+
+{%- if history %}
+<h2 id="history">Squad history</h2>
+<ol class="profile__timeline">
+    {%- for event in history %}
+    <li class="profile__event">
+        <span class="profile__year">{{ event.year }}</span>
+        <h3 class="profile__event__title">{{ event.title }}</h3>
+        <p>{{ event.text }}</p>
+    </li>
+    {%- endfor %}
+</ol>
+<p class="squad__more"><a href="/about/#history">The full club story →</a></p>
+{%- endif %}

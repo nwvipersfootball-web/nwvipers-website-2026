@@ -8,7 +8,6 @@ theme.semantic,
 theme.component,
 theme.flourish;
 
-@import url('https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@300..700&display=swap');
 
 /* Theme */
 @import "./_utils.css" layer(theme.utils);
@@ -41,3 +40,6 @@ theme.flourish;
 @import "./patterns/faqs.css" layer(site.patterns);
 @import "./patterns/contact.css" layer(site.patterns);
 @import "./patterns/shop.css" layer(site.patterns);
+@import "./patterns/brand.css" layer(site.patterns);
+@import "./patterns/profile.css" layer(site.patterns);
+@import "./patterns/diagrams.css" layer(site.patterns);

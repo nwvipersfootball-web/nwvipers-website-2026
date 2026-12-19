@@ -1,5 +1,5 @@
 .flourish--link {
-    border: 1px solid var(--core--color-ui-neutral-n020);
+    border: 1px solid var(--flourish-border, var(--core--color-ui-neutral-n020));
     transition: all 0.2s ease-out;
     cursor: pointer;
 

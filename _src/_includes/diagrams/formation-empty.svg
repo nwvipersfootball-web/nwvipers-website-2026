@@ -1,0 +1,27 @@
+<svg class="diagram__svg" viewBox="0 0 520 230" style="aspect-ratio: 520 / 230; max-height: 253px" role="img" aria-labelledby="fem-t fem-d" xmlns="http://www.w3.org/2000/svg"><title id="fem-t">Empty formation</title><desc id="fem-d">Seven players on the line: a wide receiver at each end of the five offensive linemen. Four in the backfield: two wide receivers and a running back split out a yard off the line, and the quarterback 5 yards back.</desc>
+<rect class="dg-field" x="-3000" y="0" width="6520" height="230"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="28.4" x2="3520" y2="28.4"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="6.8" x2="3520" y2="6.8"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="71.6" x2="3520" y2="71.6"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="93.2" x2="3520" y2="93.2"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="114.8" x2="3520" y2="114.8"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="136.4" x2="3520" y2="136.4"/>
+<line class="dg-yard dg-yard--major" x1="-3000" y1="158.0" x2="3520" y2="158.0"/>
+<text class="dg-note" x="96" y="151.0" text-anchor="start">5 YDS</text>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="179.6" x2="3520" y2="179.6"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="201.2" x2="3520" y2="201.2"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="222.8" x2="3520" y2="222.8"/>
+<line class="dg-los" x1="-3000" y1="50" x2="3520" y2="50"/>
+<text class="dg-note" x="10" y="44">LINE OF SCRIMMAGE</text>
+<g class="dg-off"><circle cx="172" cy="70" r="17"/><text x="172" y="70">LT</text></g>
+<g class="dg-off"><circle cx="216" cy="70" r="17"/><text x="216" y="70">LG</text></g>
+<g class="dg-off"><circle cx="260" cy="70" r="17"/><text x="260" y="70">C</text></g>
+<g class="dg-off"><circle cx="304" cy="70" r="17"/><text x="304" y="70">RG</text></g>
+<g class="dg-off"><circle cx="348" cy="70" r="17"/><text x="348" y="70">RT</text></g>
+<g class="dg-off"><circle cx="30" cy="70" r="17"/><text x="30" y="70">WR</text></g>
+<g class="dg-off"><circle cx="490" cy="70" r="17"/><text x="490" y="70">WR</text></g>
+<g class="dg-off"><circle cx="90" cy="92" r="17"/><text x="90" y="92">WR</text></g>
+<g class="dg-off"><circle cx="390" cy="92" r="17"/><text x="390" y="92">RB</text></g>
+<g class="dg-off"><circle cx="436" cy="92" r="17"/><text x="436" y="92">WR</text></g>
+<g class="dg-off"><circle cx="260" cy="158" r="17"/><text x="260" y="158">QB</text></g>
+</svg>

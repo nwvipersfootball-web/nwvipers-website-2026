@@ -3,7 +3,7 @@ layout: default
 bodyClassName: bodyClassName
 ---
 <section class="page-content content--wrap">
-    {{ content }}
+    {{ content | demoteH1 }}
 </section>
 {% section_gallery page.url %}
-{% include "section-schedule.html", which-squad: squad %}
+{% include "section-schedule.html", squad: squad %}

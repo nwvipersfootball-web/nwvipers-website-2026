@@ -1,0 +1,42 @@
+<svg class="diagram__svg" viewBox="0 0 520 470" style="aspect-ratio: 520 / 470; max-height: 517px" role="img" aria-labelledby="rt-t rt-d" xmlns="http://www.w3.org/2000/svg"><title id="rt-t">The passing route tree</title><desc id="rt-d">Nine routes from a receiver lined up on the left, drawn to scale, with the ball on the line of scrimmage towards the middle of the field. Odd numbers break towards the sideline, even numbers towards the middle. The out and in break at 5 yards; the comeback, curl, corner and post break at about 7 yards. 1 flat, 2 slant, 3 out, 4 in, 5 comeback, 6 curl, 7 corner, 8 post, 9 go.</desc>
+<rect class="dg-field" x="-3000" y="0" width="6520" height="470"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="380" x2="3520" y2="380"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="350" x2="3520" y2="350"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="320" x2="3520" y2="320"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="290" x2="3520" y2="290"/>
+<line class="dg-yard dg-yard--major" x1="-3000" y1="260" x2="3520" y2="260"/>
+<text class="dg-note" x="510" y="253" text-anchor="end">5 YDS</text>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="230" x2="3520" y2="230"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="200" x2="3520" y2="200"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="170" x2="3520" y2="170"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="140" x2="3520" y2="140"/>
+<line class="dg-yard dg-yard--major" x1="-3000" y1="110" x2="3520" y2="110"/>
+<text class="dg-note" x="510" y="103" text-anchor="end">10 YDS</text>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="80" x2="3520" y2="80"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="50" x2="3520" y2="50"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="20" x2="3520" y2="20"/>
+<line class="dg-los" x1="-3000" y1="410" x2="3520" y2="410"/>
+<g class="dg-ball"><ellipse cx="460" cy="410" rx="9" ry="14"/><line class="dg-ball__lace" x1="460" y1="404" x2="460" y2="416"/><line class="dg-ball__lace" x1="457" y1="406" x2="463" y2="406"/><line class="dg-ball__lace" x1="457" y1="410" x2="463" y2="410"/><line class="dg-ball__lace" x1="457" y1="414" x2="463" y2="414"/></g>
+<text class="dg-note" x="10" y="456">← SIDELINE</text>
+<text class="dg-note" x="510" y="456" text-anchor="end">MIDDLE →</text>
+<defs><marker id="dg-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<path class="dg-route" d="M260 413 L260 380 L100 365.0" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="94" y="365.0" text-anchor="end"><tspan class="dg-route-num">1</tspan> Flat</text>
+<path class="dg-route" d="M260 413 L260 380 L390 290" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="396" y="284" text-anchor="start"><tspan class="dg-route-num">2</tspan> Slant</text>
+<path class="dg-route" d="M260 413 L260 208 Q260 194 246 202 L216 227.0" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="208" y="227.0" text-anchor="end"><tspan class="dg-route-num">5</tspan> Comeback</text>
+<path class="dg-route" d="M260 413 L260 208 Q260 194 274 202 L304 227.0" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="312" y="227.0" text-anchor="start"><tspan class="dg-route-num">6</tspan> Curl</text>
+<path class="dg-route" d="M260 413 L260 260 L110 260" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="104" y="260" text-anchor="end"><tspan class="dg-route-num">3</tspan> Out</text>
+<path class="dg-route" d="M260 413 L260 260 L410 260" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="416" y="260" text-anchor="start"><tspan class="dg-route-num">4</tspan> In</text>
+<path class="dg-route" d="M260 413 L260 200 L120 60" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="114" y="54" text-anchor="end"><tspan class="dg-route-num">7</tspan> Corner</text>
+<path class="dg-route" d="M260 413 L260 200 L400 60" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="406" y="54" text-anchor="start"><tspan class="dg-route-num">8</tspan> Post</text>
+<path class="dg-route" d="M260 413 L260 30" marker-end="url(#dg-arrow)"/>
+<text class="dg-route-label" x="272" y="28" text-anchor="start"><tspan class="dg-route-num">9</tspan> Go</text>
+<g class="dg-off"><circle cx="260" cy="430" r="17"/><text x="260" y="430">WR</text></g>
+</svg>

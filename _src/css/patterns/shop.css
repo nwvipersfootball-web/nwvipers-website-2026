@@ -2,6 +2,7 @@
     padding-block-end: var(--core--spacing-4xl);
     h2 {
         font: var(--sem--typo-headline-sm);
+        text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
     }
     .card--shop {
         display: flex;
@@ -16,6 +17,33 @@
     }
     .logo-FootballAmerica {
         height: 80px;
+    }
+    /* Photo bleeds to the card's top, bottom and left edges; the card's rounded corner clips it */
+    .card--shop {
+        padding: 0;
+        align-items: stretch;
+    }
+    .card__header {
+        flex: 0 0 45%;
+        min-width: 0;
+    }
+    .shop__banner {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .card__body {
+        flex: 1;
+        min-width: 0;
+        align-content: center;
+        padding: var(--core--spacing-2xl);
+        display: grid;
+        gap: var(--core--spacing-md);
+        justify-items: start;
+    }
+    .shop__cta {
+        margin-top: var(--core--spacing-md);
     }
     .headline {
         font: var(--sem--typo-title-lg);

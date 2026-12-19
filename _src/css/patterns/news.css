@@ -1,5 +1,14 @@
+/* Breathing room before the sponsors band when news is the last section on the page */
+.news:has(+ .sponsors),
+.news:has(+ script + .sponsors) {
+    padding-bottom: var(--core--spacing-4xl);
+}
+
 .card--news {
     padding: 0;
+    /* Same border as the fixture rows (the link flourish draws it) */
+    --flourish-border: var(--core--color-ui-neutral-n030);
+    border: 1px solid var(--flourish-border);
     p {
         margin: 0;
         padding: 0;
@@ -35,5 +44,210 @@
     }
     .card__footer {
         padding: 0 var(--core--spacing-2xl) var(--core--spacing-2xl);
+    }
+}
+
+/* Home page: 6 large tiles, then 6 small tiles, then a link to the News page */
+.card--news--hidden {
+    display: none;
+}
+
+.card--news--small {
+    display: grid;
+    grid-template-columns: 112px 1fr auto;
+    align-items: center;
+    .card__header {
+        aspect-ratio: auto;
+        align-self: stretch;
+        min-height: 96px;
+    }
+    .card__body {
+        display: grid;
+        gap: 4px;
+        padding: var(--core--spacing-lg) var(--core--spacing-xl);
+        font: var(--sem--typo-body-sm);
+        h2 {
+            margin: 0;
+            font: var(--sem--typo-title-sm);
+            font-weight: 700;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .squad,
+        header p,
+        > p:last-child {
+            display: none;
+        }
+    }
+}
+
+.news__more {
+    margin: var(--core--spacing-xl) 0 0;
+    text-align: left;
+}
+
+/* News page: everything after the tiles, as a list grouped by month (like the fixture list) */
+.news__archive {
+    display: grid;
+    gap: var(--core--spacing-xl);
+    margin-top: var(--core--spacing-2xl);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+/* Same as the sub-headings inside page content (About, Safeguarding…) */
+.news__archive__title {
+    margin: 0;
+    font: var(--sem--typo-title-md);
+    text-transform: uppercase;
+    line-height: 1em;
+    color: var(--core--color-ui-secondary-s080);
+}
+
+.news__month {
+    display: grid;
+    gap: var(--core--spacing-sm);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.news__month__title {
+    margin: 0;
+    font: var(--sem--typo-label-lg);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--seed--color-ui-primary);
+}
+
+.news__rows {
+    display: grid;
+    gap: var(--core--spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.news__row[hidden] {
+    display: none;
+}
+
+.news__row__link {
+    --flourish-border: var(--core--color-ui-neutral-n030);
+    display: grid;
+    grid-template-columns: 112px 1fr auto;
+    align-items: center;
+    gap: var(--core--spacing-lg);
+    padding-right: var(--core--spacing-lg);
+    color: inherit;
+    text-decoration: none;
+    background: oklch(from var(--core--color-ui-tertiary-t010) l c h / .25);
+    border: 1px solid var(--flourish-border);
+    border-radius: var(--core--shape-radius-xl) 0 var(--core--shape-radius-xl) 0;
+    overflow: hidden;
+
+    &:hover .news__row__title {
+        color: var(--core--color-ui-secondary-s099);
+    }
+}
+
+.news__row__thumb {
+    align-self: stretch;
+    min-height: 72px;
+    background-size: cover;
+    background-position: center;
+}
+
+.news__row__body {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    padding: var(--core--spacing-md) 0;
+}
+
+.news__row__title {
+    font: var(--sem--typo-title-sm);
+    font-weight: 700;
+    color: var(--core--color-ui-neutral-n099);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.news__row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    font: var(--sem--typo-body-sm);
+    color: var(--core--color-ui-neutral-n070);
+}
+
+/* Squad pill on the right of each row */
+.news__row__squad {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 8px;
+    border: 1px solid var(--core--color-ui-neutral-n040);
+    border-radius: 99px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--core--color-ui-neutral-n090);
+
+    .icon {
+        display: block;
+    }
+    .icon,
+    svg {
+        width: 14px;
+        height: 14px;
+    }
+    path {
+        fill: var(--seed--color-ui-primary);
+    }
+}
+
+.news__row__date {
+    color: var(--core--color-ui-neutral-n090);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Dot between date, squad and subtitle */
+.news__row__meta > * + *::before {
+    content: "·";
+    margin: 0 var(--core--spacing-sm);
+    color: var(--core--color-ui-neutral-n050);
+}
+
+@container contentWrap (max-width: 560px) {
+    .news__row__link {
+        grid-template-columns: 80px 1fr;
+        row-gap: var(--core--spacing-sm);
+    }
+    .news__row__thumb {
+        grid-row: 1 / 3;
+    }
+    .news__row__body {
+        padding-bottom: 0;
+    }
+    /* Phones: the pill moves under the title */
+    .news__row__squad {
+        grid-column: 2;
+        justify-self: start;
+        margin-bottom: var(--core--spacing-md);
+    }
+    .news__row__title {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
     }
 }

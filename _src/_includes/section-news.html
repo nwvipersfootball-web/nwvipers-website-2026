@@ -11,42 +11,142 @@
           <button class="filter-btn" data-tag="youth-kitted">Youth Kitted</button>
         </nav>
       </h2>
-      <ul class="card--list">
+      {%- comment -%}
+        Three views:
+        - home: true    — the latest 6 as large tiles, the next 6 as small tiles, then a link to the News page.
+                          The newest 60 are in the page so the squad filter can still fill both rows.
+        - archive: true — the News page: 6 large, 6 small, then every other story as a list grouped by month.
+                          Every story is rendered as a tile and as a list row; the filter decides which one shows.
+        - neither       — every story as a large tile.
+        large / small change the tile counts (the Supporters Club page uses 3 large, 0 small).
+      {%- endcomment -%}
+      {%- liquid
+        assign largeN = 6
+        assign smallN = 6
+        if large != nil
+          assign largeN = large
+        endif
+        if small != nil
+          assign smallN = small
+        endif
+        assign tiered = false
+        if home or archive
+          assign tiered = true
+        endif
+        assign maxN = largeN | plus: smallN
+        assign now = 'now' | date: '%Y-%m-%d'
+      -%}
+      <ul class="card--list{% if tiered %} news__list--tiered{% endif %}"{% if tiered %} data-large="{{ largeN }}" data-small="{{ smallN }}"{% endif %}>
         {%- liquid
-          assign now = 'now' | date: '%Y-%m-%d'
+          assign shown = 0
           for article in collections.news reversed
             assign articleDate = article.data.date | date: '%Y-%m-%d'
             if articleDate < now
-              render 'news-card.html', article: article
+              if tiered
+                if home and shown >= 60
+                  break
+                endif
+                if shown < largeN
+                  assign size = 'large'
+                elsif shown < maxN
+                  assign size = 'small'
+                else
+                  assign size = 'hidden'
+                endif
+                render 'news-card.html', article: article, size: size
+              else
+                render 'news-card.html', article: article
+              endif
+              assign shown = shown | plus: 1
             endif
           endfor
         -%}
       </ul>
+      {%- if archive %}
+      <div class="news__archive">
+        <h3 class="news__archive__title">More stories</h3>
+        {%- liquid
+          assign shown = 0
+          assign month = ''
+          for article in collections.news reversed
+            assign articleDate = article.data.date | date: '%Y-%m-%d'
+            if articleDate < now
+              assign thisMonth = article.data.date | date: '%B %Y'
+              if thisMonth != month
+                if month != ''
+                  echo '</ol></section>'
+                endif
+                echo '<section class="news__month"><h4 class="news__month__title">' | append: thisMonth | append: '</h4><ol class="news__rows">'
+                assign month = thisMonth
+              endif
+              assign hide = false
+              if shown < maxN
+                assign hide = true
+              endif
+              render 'news-row.html', article: article, index: shown, hidden: hide
+              assign shown = shown | plus: 1
+            endif
+          endfor
+          if month != ''
+            echo '</ol></section>'
+          endif
+        -%}
+      </div>
+      {%- endif %}
+      {%- if home %}
+      <p class="news__more"><a href="/news/" class="button">All news</a></p>
+      {%- endif %}
     </div>
   </section>
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const filterBtns = document.querySelectorAll('.news-filters .filter-btn');
-      const newsCards = document.querySelectorAll('.card--news');
+    (function () {
+      const section = document.currentScript.previousElementSibling;
+      const filterBtns = section.querySelectorAll('.news-filters .filter-btn');
+      const newsCards = section.querySelectorAll('.card--news');
+      const list = section.querySelector('.news__list--tiered');
+      const rows = section.querySelectorAll('.news__row');
+      const months = section.querySelectorAll('.news__month');
+      const archive = section.querySelector('.news__archive');
+      const num = (v, d) => (v === undefined || v === '' ? d : +v);
+
+      function apply(filterValue) {
+        const L = list ? num(list.dataset.large, 6) : 0, M = L + (list ? num(list.dataset.small, 6) : 0);
+        let n = 0;
+        newsCards.forEach((card, i) => {
+          const tagsArray = (card.getAttribute('data-tags') || '').split(' ');
+          const match = filterValue === 'all' || tagsArray.includes(filterValue);
+          if (list) {
+            // The first L matches are large tiles, the next ones small; the rest drop to the list (News page) or hide.
+            card.classList.remove('card--news--large', 'card--news--small', 'card--news--hidden');
+            card.classList.add(!match || n >= M ? 'card--news--hidden' : n < L ? 'card--news--large' : 'card--news--small');
+            if (rows[i]) rows[i].hidden = !(match && n >= M);
+          } else {
+            card.style.display = match ? '' : 'none';
+          }
+          if (match) n++;
+        });
+        // Hide month headings with nothing left under them, and the whole list if it's empty.
+        let any = false;
+        months.forEach((m) => {
+          const has = !!m.querySelector('.news__row:not([hidden])');
+          m.hidden = !has;
+          any = any || has;
+        });
+        if (archive) archive.hidden = !any;
+      }
 
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           filterBtns.forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
-
-          const filterValue = btn.getAttribute('data-tag');
-
-          newsCards.forEach((card) => {
-            const cardTags = card.getAttribute('data-tags') || '';
-            const tagsArray = cardTags.split(' ');
-            if (filterValue === 'all' || tagsArray.includes(filterValue)) {
-              card.style.display = '';
-            } else {
-              card.style.display = 'none';
-            }
-          });
+          apply(btn.getAttribute('data-tag'));
+          // If the filter is stuck (we've scrolled into the list), jump back to the top of the results.
+          const bar = section.querySelector('.news__title');
+          const top = section.querySelector('.news__content').getBoundingClientRect().top;
+          if (top < 0) window.scrollTo({ top: window.scrollY + top - (parseFloat(getComputedStyle(bar).top) || 0), behavior: 'smooth' });
         });
       });
-    });
+      if (archive) apply('all');
+    })();
   </script>
 {% endif %}

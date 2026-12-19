@@ -1,0 +1,44 @@
+<svg class="diagram__svg" viewBox="0 0 520 420" style="aspect-ratio: 520 / 420; max-height: 462px" role="img" aria-labelledby="pf-t pf-d" xmlns="http://www.w3.org/2000/svg"><title id="pf-t">Flag football positions</title><desc id="pf-d">A 5 v 5 formation. Offence: a centre, a quarterback, a running back and two wide receivers. Defence: two cornerbacks, a linebacker, a rusher and a safety.</desc>
+<rect class="dg-field" x="-3000" y="0" width="6520" height="420"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="202.0" x2="3520" y2="202.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="184.0" x2="3520" y2="184.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="166.0" x2="3520" y2="166.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="148.0" x2="3520" y2="148.0"/>
+<line class="dg-yard dg-yard--major" x1="-3000" y1="130.0" x2="3520" y2="130.0"/>
+<text class="dg-note" x="510" y="123.0" text-anchor="end">5 YDS</text>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="112.0" x2="3520" y2="112.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="94.0" x2="3520" y2="94.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="76.0" x2="3520" y2="76.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="58.0" x2="3520" y2="58.0"/>
+<line class="dg-yard dg-yard--major" x1="-3000" y1="40.0" x2="3520" y2="40.0"/>
+<text class="dg-note" x="510" y="33.0" text-anchor="end">10 YDS</text>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="22.0" x2="3520" y2="22.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="4.0" x2="3520" y2="4.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="238.0" x2="3520" y2="238.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="256.0" x2="3520" y2="256.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="274.0" x2="3520" y2="274.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="292.0" x2="3520" y2="292.0"/>
+<line class="dg-yard dg-yard--major" x1="-3000" y1="310.0" x2="3520" y2="310.0"/>
+<text class="dg-note" x="510" y="303.0" text-anchor="end">5 YDS</text>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="328.0" x2="3520" y2="328.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="346.0" x2="3520" y2="346.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="364.0" x2="3520" y2="364.0"/>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="382.0" x2="3520" y2="382.0"/>
+<line class="dg-yard dg-yard--major" x1="-3000" y1="400.0" x2="3520" y2="400.0"/>
+<text class="dg-note" x="510" y="393.0" text-anchor="end">10 YDS</text>
+<line class="dg-yard dg-yard--minor" x1="-3000" y1="418.0" x2="3520" y2="418.0"/>
+<line class="dg-los" x1="-3000" y1="220" x2="3520" y2="220"/>
+<text class="dg-note" x="10" y="214">LINE OF SCRIMMAGE</text>
+<text class="dg-side dg-side--def" x="10" y="24">DEFENCE</text>
+<text class="dg-side dg-side--off" x="10" y="408">OFFENCE</text>
+<g class="dg-off"><circle cx="260" cy="240" r="17"/><text x="260" y="240">C</text></g>
+<g class="dg-off"><circle cx="60" cy="240" r="17"/><text x="60" y="240">WR</text></g>
+<g class="dg-off"><circle cx="460" cy="240" r="17"/><text x="460" y="240">WR</text></g>
+<g class="dg-off"><circle cx="260" cy="310" r="17"/><text x="260" y="310">QB</text></g>
+<g class="dg-off"><circle cx="196" cy="310" r="17"/><text x="196" y="310">RB</text></g>
+<g class="dg-def"><circle cx="60" cy="180" r="17"/><text x="60" y="180">CB</text></g>
+<g class="dg-def"><circle cx="460" cy="180" r="17"/><text x="460" y="180">CB</text></g>
+<g class="dg-def"><circle cx="196" cy="165" r="17"/><text x="196" y="165">LB</text></g>
+<g class="dg-def"><circle cx="316" cy="120" r="17"/><text x="316" y="120">R</text></g>
+<g class="dg-def"><circle cx="260" cy="64" r="17"/><text x="260" y="64">S</text></g>
+</svg>

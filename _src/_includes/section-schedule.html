@@ -1,118 +1,231 @@
+{%- comment -%}
+  Fixtures list.
+    squad:  'all' (every squad, with a squad filter) or a squad slug (that squad only).
+            Falls back to which-squad / the page's own squad (match reports and squad pages).
+    limit:  show only the next N upcoming games, no Upcoming/Results switch (home page, Supporters Club app).
+  Without a limit there are two lists, Upcoming (soonest first) and Results (newest first), with a switch.
+  Results older than 12 months stay hidden behind "Show older results".
+  /schedule/?view=results&squad=mixed-flag opens on that view and squad.
+{%- endcomment -%}
 {%- liquid
-assign today = 'now' | date: '%Y-%m-%d'
-assign squad = which-squad | default: false
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign lastYear = 'now' | date: '%Y' | minus: 1
+  assign cutoff = 'now' | date: '-%m-%d' | prepend: lastYear
+  if squad == nil or squad == ''
+    assign squad = which-squad | default: false
+  endif
+  assign toggle = true
+  if limit
+    assign toggle = false
+  endif
 -%}
 {% if squad != false %}
-<section class="schedule">
+<section class="schedule{% if squad != 'all' %} schedule--one-squad{% endif %}"{% if limit %} data-limit="{{ limit }}"{% endif %}>
   <div class="schedule__content content--wrap">
     <h2 class="schedule__title filter-header">
       <span>
-        {% if squad == 'all' %}
-        Upcoming
-        {% else %}
-        {{ squad | replace: '-', ' ' | capitalize }}
-        {% endif %}
+        {%- if squad != 'all' %}{{ squads[squad].name | default: squad | replace: '-', ' ' | titleCase }} {% elsif limit %}Upcoming {% endif -%}
         Schedule
       </span>
-      {% if squad == 'all' %}
-      <nav class="schedule-filters filter-group">
-        <button class="filter-btn active" data-squad="all">All Squads</button>
-        <button class="filter-btn" data-squad="senior-kitted">Senior Kitted</button>
-        <button class="filter-btn" data-squad="womens-flag">Women's Flag</button>
-        <button class="filter-btn" data-squad="mixed-flag">Mixed Flag</button>
-        <button class="filter-btn" data-squad="youth-kitted">Youth Kitted</button>
-      </nav>
-      {% endif %}
+      {%- if toggle or squad == 'all' %}
+      <span class="schedule__controls">
+        {%- if toggle %}
+        <nav class="schedule-view filter-group" aria-label="Show">
+          <button class="filter-btn active" data-view="upcoming" aria-pressed="true">Upcoming</button>
+          <button class="filter-btn" data-view="results" aria-pressed="false">Results</button>
+        </nav>
+        {%- endif %}
+        {%- if squad == 'all' %}
+        <nav class="schedule-filters filter-group" aria-label="Squad">
+          <button class="filter-btn active" data-squad="all">All Squads</button>
+          <button class="filter-btn" data-squad="senior-kitted">Senior Kitted</button>
+          <button class="filter-btn" data-squad="womens-flag">Women's Flag</button>
+          <button class="filter-btn" data-squad="mixed-flag">Mixed Flag</button>
+          <button class="filter-btn" data-squad="youth-kitted">Youth Kitted</button>
+        </nav>
+        {%- endif %}
+      </span>
+      {%- endif %}
     </h2>
-    <nav class="schedule__grid">
-      {% for item in collections.match %}
-      {% assign match_date = item.data.date | date: '%Y-%m-%d' %}
-      {% if squad == item.data.squad or squad == 'all' and match_date >= today %}
-      <a class="
-                schedule__item
-                {% if match_date >= today -%}
-                schedule__item--upcoming
-                {% elsif match_date < today -%}
-                schedule__item--past flourish--link
-                {% endif -%}
-              " data-squad="{{ item.data.squad }}" {% if match_date < today -%} href="{{ item.url }}" {% endif -%}>
-        <header>
-          <p class="schedule__item__date">{{ item.data.date | date: '%d %b' }}</p>
-          <p class="schedule__item__time">{{ item.data.time }}</p>
-        </header>
-        <section>
-          {% if squad == 'all' %}
-          <p class="schedule__item__squad">
-            <span onclick="event.preventDefault(); window.location.href='/squads/{{ item.data.squad }}'">
-              {% include 'icon.html', icon: item.data.squad %}
-            </span>
-          </p>
-          {% endif %}
-          <p class="schedule__item__type">
-            {% if item.data.type == 'league' %}
-            {% include 'icon.html', icon: 'league' %}
-            {% elsif item.data.type == 'friendly' %}
-            {% include 'icon.html', icon: 'friendly' %}
-            {% endif %}
-          </p>
-          <p class="schedule__item__opponent">
-            {% if item.data.opponent %}
-            <span class="schedule__item__opponent--logo"
-              style="background-image: url('{{ '/assets/afi-logos/' | append: item.data.opponent | append: '.png' | htmlBaseUrl }}');">
-            </span>
-            <span class="schedule__item__opponent--name">
-              {{ afiClubs.profile[item.data.opponent].name }}
-            </span>
-            {% else %}
-            <span class="schedule__item__opponent--name schedule__item__opponent--name--tbd">
-              To be decided
-            </span>
-            {% endif %}
-          </p>
-          {% if item.data.score %}
-          <p class="schedule__item__result">
-            <span class="schedule__item__match-report">Match report</span>
-            <span class="win-loss"> {{ item.data.result }}</span> {{ item.data.score }}
-          </p>
-          {% else %}
-          <p class="schedule__item__location">
-            {% if item.data.home %}
-            Home
-            {% else %}
-            Away
-            {% endif %}
-          </p>
-          {% endif %}
-        </section>
-      </a>
-      {% endif %}
-      {% endfor %}
-    </nav>
+
+    {%- comment -%} Upcoming: soonest first. With a limit, games past the first N stay hidden for the squad filter. {%- endcomment -%}
+    <div class="schedule__list" data-view="upcoming">
+      {%- assign lastMonth = '' -%}
+      {%- assign lastSeason = '' -%}
+      {%- assign count = 0 -%}
+      {%- assign played = false -%}
+      {%- assign old = false -%}
+      {%- for item in collections.match -%}
+      {%- assign match_date = item.data.date | date: '%Y-%m-%d' -%}
+      {%- if match_date >= today -%}
+      {%- if squad == 'all' or squad == item.data.squad -%}
+      {%- liquid
+        assign month = item.data.date | date: '%B %Y'
+        assign hide = false
+        if limit and count >= limit
+          assign hide = true
+        endif
+      -%}
+      {%- assign season = item.data.date | date: '%Y' -%}
+      {%- if month != lastMonth -%}
+      {%- unless lastMonth == '' %}
+      </div>
+      {%- endunless %}
+      {%- if season != lastSeason %}
+      <h3 class="schedule__season" data-season="{{ season }}"{% if hide %} hidden{% endif %}>{{ season }} season</h3>
+      {%- assign lastSeason = season -%}
+      {%- endif %}
+      <div class="schedule__month"{% if hide %} hidden{% endif %}>
+        <h3 class="schedule__month__title">{{ item.data.date | date: '%B' }}</h3>
+      {%- assign lastMonth = month -%}
+      {%- endif %}
+      {%- include 'schedule-item.html' %}
+      {%- assign count = count | plus: 1 -%}
+      {%- endif -%}
+      {%- endif -%}
+      {%- endfor -%}
+      {%- unless lastMonth == '' %}
+      </div>
+      {%- endunless %}
+      <p class="schedule__empty" hidden>No upcoming games{% if toggle %} yet. <button type="button" class="schedule__empty__switch" data-show="results">See the latest results</button>{% else %}.{% endif %}</p>
+    </div>
+
+    {%- if toggle %}
+    {%- comment -%} Results: newest first. Games more than 12 months old carry data-old and stay hidden until asked for. {%- endcomment -%}
+    <div class="schedule__list" data-view="results" hidden>
+      {%- assign lastMonth = '' -%}
+      {%- assign lastSeason = '' -%}
+      {%- assign played = true -%}
+      {%- for item in collections.match reversed -%}
+      {%- assign match_date = item.data.date | date: '%Y-%m-%d' -%}
+      {%- if match_date < today -%}
+      {%- if squad == 'all' or squad == item.data.squad -%}
+      {%- liquid
+        assign month = item.data.date | date: '%B %Y'
+        assign old = false
+        assign hide = false
+        if match_date < cutoff
+          assign old = true
+          assign hide = true
+        endif
+      -%}
+      {%- assign season = item.data.date | date: '%Y' -%}
+      {%- if month != lastMonth -%}
+      {%- unless lastMonth == '' %}
+      </div>
+      {%- endunless %}
+      {%- if season != lastSeason %}
+      <h3 class="schedule__season" data-season="{{ season }}"{% if hide %} hidden{% endif %}>{{ season }} season</h3>
+      {%- assign lastSeason = season -%}
+      {%- endif %}
+      <div class="schedule__month"{% if hide %} hidden{% endif %}>
+        <h3 class="schedule__month__title">{{ item.data.date | date: '%B' }}</h3>
+      {%- assign lastMonth = month -%}
+      {%- endif %}
+      {%- include 'schedule-item.html' %}
+      {%- endif -%}
+      {%- endif -%}
+      {%- endfor -%}
+      {%- unless lastMonth == '' %}
+      </div>
+      {%- endunless %}
+      <p class="schedule__empty" hidden>No results yet. <button type="button" class="schedule__empty__switch" data-show="upcoming">See upcoming games</button></p>
+      <p class="schedule__older" hidden><button type="button" class="button button--secondary" data-older>Show older results</button></p>
+    </div>
+    {%- endif %}
+
+    {%- if limit %}
+    <p class="schedule__footer"><a href="/schedule/" class="button" data-all-fixtures>All fixtures</a></p>
+    {%- endif %}
   </div>
 </section>
-{% if squad == 'all' %}
+{%- if toggle or squad == 'all' %}
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const filterBtns = document.querySelectorAll('.schedule-filters .filter-btn');
-    const scheduleItems = document.querySelectorAll('.schedule__item');
+  (function () {
+    const root = document.currentScript.previousElementSibling;
+    const limit = parseInt(root.dataset.limit || '0', 10) || Infinity;
+    const bar = root.querySelector('.schedule__title');
+    const squadBtns = root.querySelectorAll('.schedule-filters .filter-btn');
+    const viewBtns = root.querySelectorAll('.schedule-view .filter-btn');
+    const lists = root.querySelectorAll('.schedule__list[data-view]');
+    const state = { squad: 'all', view: 'upcoming', older: false };
 
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+    const matches = (item) => state.squad === 'all' || item.dataset.squad === state.squad;
+    const count = (view) => [...root.querySelectorAll('.schedule__list[data-view="' + view + '"] .schedule__item')].filter(matches).length;
 
-        const filterValue = btn.getAttribute('data-squad');
-
-        scheduleItems.forEach((item) => {
-          if (filterValue === 'all' || item.getAttribute('data-squad') === filterValue) {
-            item.style.display = '';
-          } else {
-            item.style.display = 'none';
-          }
+    function apply() {
+      lists.forEach((list) => {
+        const view = list.dataset.view;
+        list.hidden = viewBtns.length > 0 && view !== state.view;
+        let n = 0, hiddenOld = 0;
+        list.querySelectorAll('.schedule__item').forEach((item) => {
+          let show = matches(item);
+          if (show && view === 'upcoming' && n >= limit) show = false;
+          if (show && item.hasAttribute('data-old') && !state.older) { show = false; hiddenOld++; }
+          item.hidden = !show;
+          if (show) n++;
         });
+        // Hide a month heading when none of its games are showing.
+        list.querySelectorAll('.schedule__month').forEach((m) => {
+          m.hidden = !m.querySelector('.schedule__item:not([hidden])');
+        });
+        const empty = list.querySelector('.schedule__empty');
+        if (empty) empty.hidden = n > 0 || hiddenOld > 0;
+        list.querySelectorAll('.schedule__season').forEach((h) => {
+          h.hidden = !list.querySelector('.schedule__item[data-season="' + h.dataset.season + '"]:not([hidden])');
+        });
+        const older = list.querySelector('.schedule__older');
+        if (older) older.hidden = hiddenOld === 0;
       });
-    });
-  });
+      // One squad chosen: drop the squad name from each row.
+      if (squadBtns.length) root.classList.toggle('schedule--one-squad', state.squad !== 'all');
+      squadBtns.forEach((b) => b.classList.toggle('active', b.dataset.squad === state.squad));
+      viewBtns.forEach((b) => {
+        const on = b.dataset.view === state.view;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on);
+      });
+      const all = root.querySelector('[data-all-fixtures]');
+      if (all) all.href = state.squad === 'all' ? '/schedule/' : '/schedule/?squad=' + state.squad;
+    }
+
+    // Keep the address in step so a view can be shared (/schedule/?view=results&squad=womens-flag).
+    function remember() {
+      if (!viewBtns.length) return;
+      const q = new URLSearchParams(location.search);
+      state.view === 'results' ? q.set('view', 'results') : q.delete('view');
+      state.squad === 'all' ? q.delete('squad') : q.set('squad', state.squad);
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    }
+
+    // If the bar is stuck (we've scrolled into the list), jump back to the top of the list.
+    function toTop() {
+      const top = root.querySelector('.schedule__content').getBoundingClientRect().top;
+      if (top < 0) window.scrollTo({ top: window.scrollY + top - (parseFloat(getComputedStyle(bar).top) || 0), behavior: 'smooth' });
+    }
+
+    function change(next) {
+      Object.assign(state, next);
+      toTop();
+      apply();
+      remember();
+    }
+
+    squadBtns.forEach((b) => b.addEventListener('click', () => change({ squad: b.dataset.squad })));
+    viewBtns.forEach((b) => b.addEventListener('click', () => change({ view: b.dataset.view })));
+    root.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => change({ view: b.dataset.show })));
+    root.querySelectorAll('[data-older]').forEach((b) => b.addEventListener('click', () => change({ older: true })));
+
+    // Start from the address (?squad=…, ?view=results). With no view given, a squad with nothing
+    // coming up (the off-season) opens on its results instead of an empty list.
+    const q = new URLSearchParams(location.search);
+    if (q.get('squad') && root.querySelector('.schedule-filters .filter-btn[data-squad="' + CSS.escape(q.get('squad')) + '"]')) state.squad = q.get('squad');
+    if (viewBtns.length) {
+      if (q.get('view') === 'results' || q.get('view') === 'upcoming') state.view = q.get('view');
+      else if (count('upcoming') === 0 && count('results') > 0) state.view = 'results';
+    }
+    apply();
+  })();
 </script>
-{% endif %}
+{%- endif %}
 {% endif %}

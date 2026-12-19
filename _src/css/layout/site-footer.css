@@ -60,6 +60,17 @@
         padding: var(--core--spacing-lg) 0;
         text-align: center;
         border-top: 1px solid var(--core--color-ui-neutral-n040);
+        font-size: var(--core--font-size-md);
+
+        p {
+            margin: var(--core--spacing-sm) 0;
+        }
+        a {
+            color: var(--sem--color-on-tertiary);
+            &:hover {
+                color: var(--sem--color-link-hover);
+            }
+        }
     }
 }
 

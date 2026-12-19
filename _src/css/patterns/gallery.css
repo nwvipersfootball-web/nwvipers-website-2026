@@ -1,6 +1,7 @@
 .gallery {
     h2 {
         font: var(--sem--typo-headline-sm);
+        text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
     }
 }
 

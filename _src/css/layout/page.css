@@ -2,19 +2,33 @@
     padding-block-start: var(--core--spacing-4xl);
     padding-block-end: var(--core--spacing-4xl);
 
-    h1 {
+    /* Article headline (the "# Headline" in the markdown, turned into an h2 by the demoteH1 filter) */
+    h1,
+    h2.page-headline {
+        padding: 0;
         color: var(--core--color-ui-primary-p060);
         font: var(--sem--typo-headline-sm);
         text-transform: lowercase;
         line-height: 1.2em;
     }
 
+    /* Sub-headings: clearly bigger and bolder than the body text, with more space above than below.
+       (Margin, not padding, so the first one on the page lines up with the banner spacing rule.) */
     h2 {
-        padding: 2rem 0 0;
+        margin: 2.5rem 0 0.75rem;
+        padding: 0;
         color: var(--core--color-ui-secondary-s080);
-        font: var(--sem--typo-title-md);
+        font: var(--sem--typo-title-lg);
+        font-weight: 700;
+        letter-spacing: .02em;
         text-transform: uppercase;
-        line-height: 1em;
+        line-height: 1.15;
+    }
+
+    h2 + p,
+    h2 + ul,
+    h2 + table {
+        margin-block-start: 0;
     }
 
     img {
@@ -37,12 +51,25 @@
             border-block-end: 1px solid var(--core--color-ui-primary-p040);
         }
 
-        tr :first-child {
+        th:not(:empty) {
+            padding-block-end: 0.5rem;
+            color: var(--core--color-ui-neutral-n070);
+            font: var(--sem--typo-label-md);
+            text-align: left;
+            text-transform: uppercase;
+            border-block-end: 1px solid var(--core--color-ui-neutral-n050);
+        }
+
+        tr > :first-child {
             padding-inline-end: 4rem;
+            white-space: nowrap;
+        }
+
+        /* Row labels (e.g. committee roles) */
+        td:first-child {
             color: var(--core--color-ui-neutral-n070);
             font: var(--sem--typo-body-sm);
             text-transform: uppercase;
-            white-space: nowrap;
         }
     }
 }

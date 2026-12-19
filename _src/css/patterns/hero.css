@@ -6,18 +6,18 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    h2 {
+    h1 {
         margin: 0;
         padding: 0;
         font: var(--sem--typo-display-md);
         line-height: 0.8em;
         text-transform: lowercase;
         color: var(--core--color-ui-secondary-s090);
-        text-shadow:
-            4px 4px 0px var(--core--color-ui-neutral-n000),
-            -4px -4px 0px var(--core--color-ui-neutral-n000),
-            4px -4px 0px var(--core--color-ui-neutral-n000),
-            -4px 4px 0px var(--core--color-ui-neutral-n000);
+        /* Dark outline: a stroke drawn behind the fill (paint-order), so only its outer half shows.
+           The stroke is twice the visible outline width: 8px here gives a 4px outline. */
+        --hero-outline: 4px;
+        -webkit-text-stroke: calc(var(--hero-outline) * 2) var(--core--color-ui-neutral-n000);
+        paint-order: stroke fill;
     }
     p {
         margin: 0;
@@ -35,33 +35,35 @@
         padding-block-start: var(--core--spacing-2xl);
         padding-block-end: var(--core--spacing-2xl);
         backdrop-filter: blur(8px);
+        /* Card shape: rounded top-left and bottom-right */
+        border-radius: var(--core--shape-radius-2xl) 0 var(--core--shape-radius-2xl) 0;
+        /* Some browsers don't clip the blur to border-radius; clip-path does */
+        clip-path: inset(0 round var(--core--shape-radius-2xl) 0 var(--core--shape-radius-2xl) 0);
     }
 }
 
 .hero--section {
     min-height: 620px;
-    h2 {
+    h1 {
         line-height: 0.8em;
     }
 }
 
 .hero--page {
     min-height: 220px;
-    h2 {
+    h1 {
         font: var(--sem--typo-display-sm);
+        text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
         line-height: 0.8em;
     }
 }
 
 @container contentWrap (max-width: 600px) {
     .hero {
-        h2 {
+        h1 {
             font: var(--sem--typo-headline-md);
-            text-shadow:
-                2px 2px 0px var(--core--color-ui-neutral-n000),
-                -2px -2px 0px var(--core--color-ui-neutral-n000),
-                2px -2px 0px var(--core--color-ui-neutral-n000),
-                -2px 2px 0px var(--core--color-ui-neutral-n000);
+            text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
+            --hero-outline: 2px;
         }
         p {
             font: var(--sem--typo-body-md);
@@ -71,5 +73,24 @@
                 1px -1px 1px var(--core--color-ui-neutral-n000),
                 -1px 1px 1px var(--core--color-ui-neutral-n000);
         }
+    }
+}
+/* Same space between the page banner and the first thing on every page.
+   (The hero include ends with its script, so the first section is .hero + script + section.) */
+.hero + script + section {
+    padding-block-start: var(--core--spacing-4xl);
+
+    /* Its first heading or paragraph starts at the top of that space, without its own margin */
+    &.page-content > :first-child,
+    /* News articles open with a floated photo, then the headline */
+    &.page-content > p:first-child:has(> img) > img,
+    &.page-content > p:first-child:has(> img) + *,
+    > .content--wrap > :first-child,
+    > .content--wrap > .filter-header:first-child {
+        margin-block-start: 0;
+    }
+    /* A sticky filter bar has its own inner padding; pull it up so its title lines up with other pages */
+    > .content--wrap > .filter-header:first-child {
+        margin-block-start: calc(var(--core--spacing-md) * -1);
     }
 }

@@ -6,8 +6,6 @@ bodyClassName: safeguarding
 subtitle: Safeguarding is our top priority
 ---
 
-# Safeguarding
-
 Safeguarding is our top priority at the Northwest Vipers. We are committed to providing a safe and positive environment for all our members, whether they are playing, coaching, or spectating.
 
 ## Our Commitment
@@ -18,7 +16,7 @@ The Northwest Vipers are committed to the safeguarding and protection of all chi
 
 If you have any concerns about the safety or well-being of any member of our club, please contact our Safeguarding Officer:
 
-- **Niall Lyons** | **[Email]({{ email.safeguarding }})**
+- **Jonbrad Duncan** | **[Email]({{ email.safeguarding }})**
 
 ## Policies and Procedures
 

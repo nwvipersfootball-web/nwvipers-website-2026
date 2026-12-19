@@ -1,0 +1,60 @@
+{%- comment -%}
+  One fixture row. Used by section-schedule.html inside its loops (include, not render, so it can read
+  squads / afiClubs and the loop's variables): item, played, hide, old.
+{%- endcomment -%}
+{%- liquid
+  assign f = item.data
+  if f.home
+    assign ha = 'Home'
+  else
+    assign ha = 'Away'
+  endif
+  assign squadName = squads[f.squad].name | default: f.squad | replace: '-', ' ' | titleCase
+  assign showSquad = false
+  if squad == 'all'
+    assign showSquad = true
+  endif
+  assign venue = f.location | strip
+  if played
+    assign tag = 'a'
+  else
+    assign tag = 'article'
+  endif
+-%}
+        <{{ tag }} class="schedule__item schedule__item--{{ ha | downcase }}{% if played %} schedule__item--past{% endif %}" data-squad="{{ f.squad }}" data-season="{{ f.date | date: '%Y' }}"{% if old %} data-old{% endif %}{% if played %} href="{{ item.url }}"{% endif %}{% if hide %} hidden{% endif %}>
+          <p class="schedule__item__date"><span class="schedule__item__dow">{{ f.date | date: '%a' }}</span> <span class="schedule__item__day">{{ f.date | date: '%-d' }}</span><span class="visually-hidden"> {{ f.date | date: '%B' }}</span></p>
+          <span class="schedule__item__crest">
+            {%- if f.opponent -%}
+            <img src="{{ '/assets/afi-logos/' | append: f.opponent | append: '.png' | htmlBaseUrl }}" alt="" loading="lazy">
+            {%- else -%}
+            <span>?</span>
+            {%- endif -%}
+          </span>
+          <div class="schedule__item__body">
+            <p class="schedule__item__opponent">{% if f.opponent %}{{ afiClubs.profile[f.opponent].name }}{% else %}To be decided{% endif %}</p>
+            {%- if showSquad or f.type == 'friendly' or venue != '' %}
+            <p class="schedule__item__meta">
+              {%- if showSquad %}<span class="schedule__item__squad">{{ squadName }}</span>{% endif -%}
+              {%- if f.type == 'friendly' %}<span>Friendly</span>{% endif -%}
+              {%- if venue != '' %}<span class="schedule__item__venue">{% include 'icon.html', icon: 'location' %}<span class="schedule__item__venue__name"><span class="visually-hidden">Venue: </span>{{ venue }}</span></span>{% endif -%}
+            </p>
+            {%- endif %}
+          </div>
+          <div class="schedule__item__right">
+            <p class="schedule__item__main"><span class="schedule__item__ha schedule__item__ha--{{ ha | downcase }}">{{ ha }}</span>
+              {%- if played and f.result -%}
+              <span class="schedule__item__wl schedule__item__wl--{{ f.result | downcase }}">{{ f.result }}</span><span class="schedule__item__score">{{ f.score | remove: ' ' | replace: '-', '–' }}</span>
+              {%- elsif played -%}
+              {%- else -%}
+              <span class="schedule__item__time">{{ f.time | default: 'TBC' }}</span>
+              {%- endif -%}
+            </p>
+            {%- if played %}
+            <span class="schedule__item__report">Match report →</span>
+            {%- elsif f.status == 'provisional' %}
+            <span class="schedule__item__status schedule__item__status--provisional">Provisional</span>
+            {%- elsif f.status == 'postponed' or f.status == 'cancelled' %}
+            <span class="schedule__item__status schedule__item__status--{{ f.status }}">{{ f.status | capitalize }}</span>
+            {%- endif %}
+          </div>
+        </{{ tag }}>

@@ -1,0 +1,98 @@
+---
+title: About
+layout: section-landing
+permalink: /about/
+newsHome: true
+facts:
+  - { value: "2015", label: "Founded" }
+  - { value: "4", label: "Squads" }
+  - { value: "City of Derry RFC", label: "Home ground" }
+  - { value: "15+", label: "All genders welcome" }
+committee:
+  year: 2027
+  officers:
+    - { role: "Chairperson", name: "Dan Danowski" }
+    - { role: "Vice-Chairperson", name: "Owen Brady" }
+    - { role: "Secretary", name: "Cathal Curran" }
+    - { role: "Treasurer", name: "Caolan Young" }
+  members:
+    - { role: "Public Relations Officer", name: "Dylan Coyle" }
+    - { role: "Grants and Sponsorship Officer", name: "Darren Quinn" }
+    - { role: "Safeguarding Officer", name: "Jonbrad Duncan" }
+    - { role: "By-Laws Officer", name: "Tia Sadlon" }
+    - { role: "Youth Development Officer", name: "Neil Murray" }
+    - { role: "Women’s Development Officer", name: "Lochlann Nash" }
+    - { role: "Player Experience Officer", name: "Joshua Ferris" }
+    - { role: "Head Coaches’ Liaison", name: "Abbie Colhoun" }
+    - { role: "Committee Member", name: "Mike Mallon" }
+    - { role: "Committee Member", name: "Peter Danowski" }
+# Club history, newest first. "year" is the label beside the dot.
+history:
+  - year: "2027"
+    title: "A new home at City of Derry RFC"
+    text: "From 2027, all four squads call City of Derry Rugby Club home. With a home for the whole club and a strong foundation across all levels, the Northwest Vipers continue to build, compete, and grow."
+  - year: "Until 2026"
+    title: "The Vale Centre years"
+    text: "After losing their original home ground in Drumahoe to flooding, the Vipers found a home at the Vale Centre in Greysteel. For several seasons the Vale was the Viper Pit: the club trained there, hosted home games there, and in April 2026 the Women’s Flag team won their first-ever home game on its pitch. The club is grateful to the Vale Centre for giving the Vipers a place to grow."
+  - year: "2025"
+    title: "Women’s Flag launches"
+    text: "The club continued its growth with the launch of a Women’s Flag Football team, further strengthening its commitment to inclusivity and opportunity within the sport. Today, the Vipers offer multiple pathways including Senior Kitted, Youth Kitted, Mixed Flag, and Women’s Flag Football, providing opportunities for players aged 15+ of all genders."
+  - year: "2024"
+    title: "Becoming the Northwest Vipers"
+    text: "The club entered a new era with a rebrand from the Donegal/Derry Vipers to the Northwest Vipers. This change reflected the club’s continued growth and its ambition to represent the entire northwest region, rather than a single area. More than just a name change, the rebrand marked a shift in identity — strengthening the club’s presence across Donegal, Derry, and beyond. It signalled a renewed focus on development, expansion, and building a stronger pathway for players at all levels of the game. Under the banner of Unleash the Venom, the Northwest Vipers continue to push forward with a clear vision for the future — growing the sport, strengthening the club, and representing the northwest with pride."
+  - year: "2021"
+    title: "Donaghy Group Invitational Cup"
+    text: "Despite setbacks such as the cancelled 2021 senior kitted season, the club continued to push forward, hosting and winning the Donaghy Group Invitational Cup."
+  - year: "2020"
+    title: "Youth Kitted and Flag programmes"
+    text: "As the club developed, so too did its ambition to grow the game locally. The Vipers expanded beyond the senior team, founding both their Youth Kitted and Flag Football programmes. This marked a major step in creating a full pathway for players across the region and opened the sport up to a wider audience."
+  - year: "2016"
+    title: "Undefeated IAFL 2 Champions"
+    text: "Like any new club entering a developing sport, the early years brought challenges, but the Vipers quickly built momentum — completing an incredible turnaround in 2016 to go undefeated and claim the IAFL 2 Championship."
+  - year: "2015"
+    title: "The Donegal/Derry Vipers are founded"
+    text: "The Northwest Vipers (then known as the Donegal/Derry Vipers) began as a senior kitted American football team, securing their first win in their debut season, and have since grown into a recognised force across the northwest."
+---
+<h2>Who are we?</h2>
+<p class="profile__lead">The Northwest Vipers are the Northwest’s only American Football Club bringing the sport to players across the region and beyond. Built on passion, community, and ambition, the club continues to grow year on year, creating opportunities for players of all levels to get involved.</p>
+
+<dl class="profile__facts">
+    {%- for fact in facts %}
+    <div class="profile__fact"><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+    {%- endfor %}
+</dl>
+
+<p>We offer opportunities for people of all genders aged 15+ to take part in American football, with pathways including Senior Kitted Football, Youth Kitted Football, Mixed Flag Football, and Women’s Flag Football.</p>
+<p>Whether you’re stepping onto the field for the first time or competing at a high level, the Vipers provide a home for American Football in the Northwest. Our goal… UNLEASH THE VENOM!</p>
+
+<h2 id="committee">{{ committee.year }} Committee</h2>
+<ul class="about__officers">
+    {%- for person in committee.officers %}
+    <li class="about__officer"><span class="about__role">{{ person.role }}</span><span class="about__name">{{ person.name }}</span></li>
+    {%- endfor %}
+</ul>
+<ul class="about__members">
+    {%- for person in committee.members %}
+    <li class="about__member"><span class="about__role">{{ person.role }}</span><span class="about__name">{{ person.name }}</span></li>
+    {%- endfor %}
+</ul>
+
+<h2 id="history">Club History</h2>
+<ol class="profile__timeline">
+    {%- for event in history %}
+    <li class="profile__event">
+        <span class="profile__year">{{ event.year }}</span>
+        <h3 class="profile__event__title">{{ event.title }}</h3>
+        <p>{{ event.text }}</p>
+    </li>
+    {%- endfor %}
+</ol>
+
+<aside class="profile__cta">
+    <h2>Want to get involved?</h2>
+    <p>Play, volunteer or back the club from the sidelines. There’s a place for you at the Vipers.</p>
+    <p class="profile__cta__buttons">
+        <a class="button" href="{{ email.join }}">Join a squad</a>
+        <a class="button button--secondary" href="/contact/">Contact the committee</a>
+    </p>
+</aside>

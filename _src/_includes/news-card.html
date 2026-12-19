@@ -1,7 +1,7 @@
-<a class="card card--news flourish--link" href="{{ article.url }}" data-squad="{{ article.data.squad }}"
+<a class="card card--news{% if size %} card--news--{{ size }}{% endif %} flourish--link" href="{{ article.url }}" data-squad="{{ article.data.squad }}"
     data-tags="{{ article.data.tags | join: ' ' }}">
     <section class="card__header"
-        style="background-image: url('{{ '/assets/images/news/' | append: article.data.image | htmlBaseUrl }}');">
+        style="background-image: url('{{ article.data.image | newsImage: article.data.squad, article.url | htmlBaseUrl }}');">
     </section>
     <section class="card__body">
         <header>

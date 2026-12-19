@@ -1,7 +1,10 @@
 ---
 layout: default
 ---
+{%- assign body = content | strip -%}
+{%- if body != '' %}
 <section class="content--wrap">
     {{ content }}
 </section>
+{%- endif %}
 {% include "section-contact.html" %}

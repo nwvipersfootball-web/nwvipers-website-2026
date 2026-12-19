@@ -2,6 +2,8 @@
 layout: default
 bodyClassName: home
 ---
+{%- assign body = content | strip -%}
+{%- if body != '' %}
 <section class="content--wrap">
     <section class="site--main__hero">
         <div class="site--main__hero__content">
@@ -9,6 +11,7 @@ bodyClassName: home
         </div>
     </section>
 </section>
-{% include "section-news.html" %}
-{% include "section-schedule.html", squad: 'all' %}
+{%- endif %}
+{% include "section-news.html", home: true %}
+{% include "section-schedule.html", squad: 'all', limit: 12 %}
 {% include "section-shop.html" %}

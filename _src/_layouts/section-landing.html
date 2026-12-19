@@ -1,7 +1,10 @@
 ---
 layout: default
 ---
+{%- assign body = content | strip -%}
+{%- if body != '' %}
 <section class="page-content content--wrap">
     {{ content }}
 </section>
-{% include "section-news.html" %}
+{%- endif %}
+{% include "section-news.html", archive: newsArchive, home: newsHome %}

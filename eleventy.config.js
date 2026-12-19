@@ -49,8 +49,35 @@ export default function (eleventyConfig) {
         excerpt: true,
         excerpt_separator: "<!-- excerpt -->",
     });
+    // The banner title is the page's one <h1>. Articles also open with "# Headline" in their markdown,
+    // so inside page content a plain <h1> becomes <h2 class="page-headline"> (styled the same as before).
+    eleventyConfig.addFilter("demoteH1", function (html) {
+        return String(html || "").replace(/<h1>([\s\S]*?)<\/h1>/g, '<h2 class="page-headline">$1</h2>');
+    });
+
     eleventyConfig.addFilter("titleCase", function (value) {
         return value.replace(/\w\S*/g, function (txt) { return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase(); });
+    });
+
+    // News tile image: the article's own image if the file exists; otherwise the first picture in the
+    // match's image folder; otherwise a photo of the squad (picked from the URL so tiles don't all match).
+    eleventyConfig.addFilter("newsImage", function (image, squad, url) {
+        const root = path.join(process.cwd(), "_src");
+        const pics = (dir) => fs.existsSync(path.join(root, dir))
+            ? fs.readdirSync(path.join(root, dir)).filter(f => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort()
+            : [];
+        const own = image ? "/assets/images/news/" + String(image).replace(/^\//, "") : "";
+        if (own && fs.existsSync(path.join(root, own))) return own;
+        const m = String(url || "").match(/\/news\/match\/([a-z-]+)\/([^/]+)\//);
+        const dir = own ? path.posix.dirname(own) : m ? `/assets/images/news/match/${m[1]}/${m[2]}` : "";
+        const inDir = dir ? pics(dir) : [];
+        if (inDir.length) return dir + "/" + inDir[0];
+        const sq = pics(`/assets/images/squads/${squad}`);
+        if (sq.length) {
+            const n = [...String(url)].reduce((a, c) => a + c.charCodeAt(0), 0);
+            return `/assets/images/squads/${squad}/${sq[n % sq.length]}`;
+        }
+        return own;
     });
 
     eleventyConfig.addFilter("imageList", function (dirPath) {

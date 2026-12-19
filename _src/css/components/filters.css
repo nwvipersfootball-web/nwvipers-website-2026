@@ -2,6 +2,23 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    /* The title matches the other section headings (Sponsors, Squads, Club Shop…) */
+    > span:first-child {
+        font: var(--sem--typo-headline-sm);
+        text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
+    }
+}
+
+/* A heading with a squad filter (news, fixtures) sticks below the site header while you scroll
+   through its section, and lets go when the section ends. */
+.filter-header:has(.filter-group) {
+    position: sticky;
+    top: var(--site-header-h, 72px);
+    z-index: 10;
+    margin-inline: calc(var(--core--spacing-md) * -1);
+    padding: var(--core--spacing-md);
+    background: var(--sem--color-surface);
 }
 
 .filter-group {

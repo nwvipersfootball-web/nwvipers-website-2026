@@ -4,6 +4,7 @@
     padding: var(--core--spacing-4xl) 0;
     h2 {
         font: var(--sem--typo-headline-sm);
+        text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
     }
 }
 
@@ -51,6 +52,7 @@
 .players__grid__item__number {
     width: 60px;
     font: var(--sem--typo-headline-sm);
+    text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
     color: var(--core--color-ui-secondary-s080);
 }
 

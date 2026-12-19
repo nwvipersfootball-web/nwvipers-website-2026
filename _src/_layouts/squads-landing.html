@@ -2,7 +2,38 @@
 layout: default
 bodyClassName: squads-landing
 ---
-<section class="content--wrap">
-    {{ content }}
+{%- comment -%}
+    Squads landing. Each card reads its details (title, subtitle) from the squad page itself,
+    so the cards never drift from the squad pages. Groups and card images live in content/squads/index.md.
+{%- endcomment -%}
+<section class="squads page-content">
+    <div class="content--wrap">
+        <div class="squads__intro">{{ content }}</div>
+
+        {%- for group in groups %}
+        <h2>{{ group.title }}</h2>
+        <p class="squads__group__text">{{ group.text }}</p>
+        <div class="squads__grid">
+            {%- for item in group.squads %}
+            {%- assign squadPage = collections.all | where: "url", item.url | first %}
+            {%- assign d = squadPage.data %}
+            <a class="squads__card flourish--link" href="{{ item.url }}">
+                <img class="squads__card__image" src="{{ item.image | htmlBaseUrl }}" alt="" loading="lazy">
+                <div class="squads__card__body">
+                    <h3>{{ d.title }}</h3>
+                    <p>{{ d.subtitle }}</p>
+                    <p class="squads__card__foot">
+                        <span class="squads__card__more">Find out more →</span>
+                    </p>
+                </div>
+            </a>
+            {%- endfor %}
+        </div>
+        {%- endfor %}
+
+        <aside class="squads__fees">
+            <h2>2027 fees</h2>
+            <p>One membership covers every squad you’re eligible for, and you only pay the highest fee that applies: £300 for Senior Kitted (including bus travel to away games), £75 for Flag, and £60 for anyone under 20 on 1 January 2027. Fees are due before your first competitive game.</p>
+        </aside>
+    </div>
 </section>
-{% include "section-squads.html" %}

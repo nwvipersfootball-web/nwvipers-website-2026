@@ -74,3 +74,11 @@
         }
     }
 }
+.contact__brand {
+    margin: var(--core--spacing-xl) 0 0;
+    font: var(--sem--typo-body-md);
+    color: var(--core--color-ui-neutral-n080);
+    a {
+        color: var(--core--color-ui-secondary-s090);
+    }
+}

@@ -3,6 +3,7 @@
     background-color: oklch(from var(--core--color-ui-tertiary-t010) l c h / 0.25);
     h2 {
         font: var(--sem--typo-headline-sm);
+        text-transform: lowercase; /* Supercharge: lowercase glyphs are clean capitals, no lightning bolts */
     }
 }
 

@@ -1,0 +1,154 @@
+---
+title: Brand & logos
+subtitle: Logos, colours and type for sponsors, press and partners
+layout: default
+permalink: /brand/
+logos:
+  - id: full
+    name: Full logo
+    about: Our main logo. Use it wherever there's room.
+    alt: Northwest Vipers full logo
+    variants:
+      - { id: on-black, label: Black, hint: "Black outline. Our default: works on light and dark backgrounds.", bgs: "dark light" }
+      - { id: on-red, label: Red, hint: "Red outline. For dark backgrounds, or when the black outline gets lost.", bgs: "dark light" }
+      - { id: on-gold, label: Gold, hint: "Gold outline. For dark and red backgrounds.", bgs: "dark red" }
+      - { id: black-on-white, label: Black & white, hint: "Black with a white outline. For black-and-white print on any background.", bgs: "dark light" }
+      - { id: one-colour, label: One colour, hint: "Solid black. For single-ink printing, embroidery, engraving and vinyl.", bgs: "light gold" }
+  - id: mark
+    name: Snake mark
+    about: "For small or square spaces: social avatars, app icons, fixture graphics, helmets."
+    alt: Vipers snake mark
+    variants:
+      - { id: on-black, label: Black, hint: "Black outline. Our default: works on light and dark backgrounds.", bgs: "dark light" }
+      - { id: on-red, label: Red, hint: "Red outline. For dark backgrounds, or when the black outline gets lost.", bgs: "dark light" }
+      - { id: on-gold, label: Gold, hint: "Gold outline. For dark and red backgrounds.", bgs: "dark red" }
+      - { id: black-on-white, label: Black & white, hint: "Black with a white outline. For black-and-white print on any background.", bgs: "dark light" }
+      - { id: white-on-black, label: White & black, hint: "White with a black outline. For black-and-white print on dark backgrounds.", bgs: "dark light" }
+      - { id: one-colour, label: One colour, hint: "Solid black. For single-ink printing, embroidery, engraving and vinyl.", bgs: "light gold" }
+---
+<section class="page-content brand content--wrap">
+
+    <p class="brand__intro">Use these files and guidelines whenever you feature the Northwest Vipers, whether that's a sponsor board, a press article, a league fixture graphic or a club poster. If you need something that isn't here, <a href="{{ email.media }}">get in touch</a>.</p>
+
+    <h2 id="logos">Logos</h2>
+    <div class="brand__logos">
+        {%- for logo in logos %}
+        {%- assign first = logo.variants | first %}
+        <article class="brand__logo" data-logo="{{ logo.id }}">
+            <div class="brand__logo__preview">
+                {%- assign bgs = first.bgs | split: " " %}
+                {%- for bg in bgs %}
+                <div class="brand__logo__bg brand__logo__bg--{{ bg }}"><img src="/assets/logo/brand/vipers-{{ logo.id }}-{{ first.id }}.svg" alt="{{ logo.alt }}, {{ first.label | downcase }} version"></div>
+                {%- endfor %}
+            </div>
+            <div class="brand__logo__body">
+                <h3>{{ logo.name }}</h3>
+                <p>{{ logo.about }}</p>
+                <div class="brand__variants" role="group" aria-label="{{ logo.name }} versions">
+                    {%- for v in logo.variants %}
+                    <button type="button" class="brand__variant" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-variant="{{ v.id }}" data-label="{{ v.label | downcase }}" data-bgs="{{ v.bgs }}" data-hint="{{ v.hint | escape }}">{{ v.label }}</button>
+                    {%- endfor %}
+                </div>
+                <p class="brand__hint">{{ first.hint }}</p>
+                <p class="brand__downloads">
+                    <a class="button" data-ext="svg" href="/assets/logo/brand/vipers-{{ logo.id }}-{{ first.id }}.svg" download>SVG</a>
+                    <a class="button" data-ext="png" href="/assets/logo/brand/vipers-{{ logo.id }}-{{ first.id }}.png" download>PNG</a>
+                </p>
+            </div>
+        </article>
+        {%- endfor %}
+    </div>
+    <p class="brand__zip"><a class="button" href="/assets/logo/northwest-vipers-logos.zip" download>Download all logos (ZIP)</a> <span>Every version above, as SVG and PNG.</span></p>
+    <script>
+    document.querySelectorAll('.brand__logo[data-logo]').forEach(function (card) {
+        var logo = card.dataset.logo, alt = card.querySelector('img').alt.split(',')[0];
+        var preview = card.querySelector('.brand__logo__preview'), hint = card.querySelector('.brand__hint');
+        card.querySelectorAll('.brand__variant').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                card.querySelectorAll('.brand__variant').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+                var v = btn.dataset.variant, base = '/assets/logo/brand/vipers-' + logo + '-' + v;
+                preview.innerHTML = btn.dataset.bgs.split(' ').map(function (bg) {
+                    return '<div class="brand__logo__bg brand__logo__bg--' + bg + '"><img src="' + base + '.svg" alt="' + alt + ', ' + btn.dataset.label + ' version"></div>';
+                }).join('');
+                hint.textContent = btn.dataset.hint;
+                card.querySelectorAll('[data-ext]').forEach(function (a) { a.href = base + '.' + a.dataset.ext; });
+            });
+        });
+    });
+    </script>
+
+    <h2 id="usage">Using the logo</h2>
+    <div class="brand__rules">
+        <div class="brand__rule brand__rule--do">
+            <h3>Do</h3>
+            <ul>
+                <li>Leave clear space around the logo of at least the height of the “N” in “Northwest”.</li>
+                <li>Keep the full logo at least 120px wide on screen (30mm in print). Below that, use the snake mark.</li>
+                <li>Use the files on this page as they are.</li>
+                <li>Put the logo on plain backgrounds or calm parts of a photo.</li>
+            </ul>
+        </div>
+        <div class="brand__rule brand__rule--dont">
+            <h3>Don't</h3>
+            <ul>
+                <li>Stretch, squash, rotate or crop the logo.</li>
+                <li>Change its colours or swap in different ones.</li>
+                <li>Add shadows, glows, outlines or other effects.</li>
+                <li>Put it on busy photos where it's hard to read.</li>
+                <li>Redraw it or rearrange its parts.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 id="colours">Colours</h2>
+    <div class="brand__colours">
+        <div class="brand__swatch" style="--swatch: #C21E3A">
+            <div class="brand__swatch__chip"></div>
+            <h3>Vipers red</h3>
+            <dl><dt>HEX</dt><dd>#C21E3A</dd><dt>RGB</dt><dd>194 30 58</dd></dl>
+        </div>
+        <div class="brand__swatch" style="--swatch: #C4B454">
+            <div class="brand__swatch__chip"></div>
+            <h3>Gold</h3>
+            <dl><dt>HEX</dt><dd>#C4B454</dd><dt>RGB</dt><dd>196 180 84</dd></dl>
+        </div>
+        <div class="brand__swatch" style="--swatch: #000000">
+            <div class="brand__swatch__chip"></div>
+            <h3>Black</h3>
+            <dl><dt>HEX</dt><dd>#000000</dd><dt>RGB</dt><dd>0 0 0</dd></dl>
+        </div>
+        <div class="brand__swatch" style="--swatch: #FFFFFF">
+            <div class="brand__swatch__chip"></div>
+            <h3>White</h3>
+            <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255 255 255</dd></dl>
+        </div>
+    </div>
+    <p class="brand__note">Printing? Ask us for CMYK values before you go to press.</p>
+
+    <h2 id="type">Type</h2>
+    <div class="brand__type">
+        <div class="brand__font">
+            <p class="brand__font__sample brand__font__sample--heading">unleash the venom</p>
+            <h3>Supercharge</h3>
+            <p>Headings. Always type it in lowercase: the lowercase letters are clean capitals, while the uppercase letters have lightning-bolt tails.</p>
+        </div>
+        <div class="brand__font">
+            <p class="brand__font__sample brand__font__sample--body">American Football Club in the Northwest of Ireland</p>
+            <h3>Saira</h3>
+            <p>Everything else. Free from <a href="https://fonts.google.com/specimen/Saira">Google Fonts</a>.</p>
+        </div>
+    </div>
+
+    <h2 id="name">Our name</h2>
+    <ul class="brand__names">
+        <li>Write <strong>Northwest Vipers</strong>: one word for “Northwest”. Just <strong>Vipers</strong> is fine once you've named us.</li>
+        <li>Our squads are <strong>Senior Kitted</strong>, <strong>Women's Flag</strong>, <strong>Mixed Flag</strong> and <strong>Youth Kitted</strong>.</li>
+        <li>We were the Donegal/Derry Vipers until 2024. Please use the new name.</li>
+    </ul>
+    <p>Need a short description? Copy this:</p>
+    <blockquote class="brand__boilerplate">The Northwest Vipers are the Northwest's only American football club, offering Senior Kitted, Youth Kitted, Mixed Flag and Women's Flag football for players of all genders aged 15+. Founded in 2015, the club represents Donegal, Derry and the wider northwest.</blockquote>
+
+    <h2 id="contact">Need something else?</h2>
+    <p>High-resolution photos, kit artwork or anything not on this page: email our media team.</p>
+    <p><a class="button" href="{{ email.media }}">Email the media team</a></p>
+</section>
