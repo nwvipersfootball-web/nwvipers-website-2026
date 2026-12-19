@@ -54,7 +54,7 @@ export default function (eleventyConfig) {
             language: "en",
             title: "Northwest Vipers News",
             subtitle: "News, match reports and updates from the Northwest Vipers American Football Club",
-            base: "https://www.northwestvipers.com/",
+            base: "https://northwestvipers.com/",
             author: {
                 name: "Northwest Vipers",
                 email: "media@northwestvipers.com",
@@ -196,12 +196,8 @@ export default function (eleventyConfig) {
 
     eleventyConfig.addAsyncShortcode("section_gallery", async function (srcDir) {
         if (!srcDir) return ""; // unpublished pages have no URL
-        let baseOutputDir = "_site";
-        const outputArgIdx = process.argv.findIndex(arg => arg.startsWith("--output"));
-        if (outputArgIdx > -1) {
-            const arg = process.argv[outputArgIdx];
-            baseOutputDir = arg.includes("=") ? arg.split("=")[1] : process.argv[outputArgIdx + 1];
-        }
+        // Eleventy's output folder (_site, or whatever --output says, relative or absolute)
+        const baseOutputDir = eleventyConfig.directories.output;
 
         const tempDir = srcDir.split("/").filter((item) => item !== "content").join("/");
         const galleryDir = "/assets/images" + tempDir;
@@ -234,7 +230,7 @@ export default function (eleventyConfig) {
             let metadata = await Image(filePath, {
                 widths: [600, 1200],
                 formats: ["webp", "jpeg"],
-                outputDir: `./${baseOutputDir.replace(/^\.\//, '')}${galleryDir}`,
+                outputDir: path.join(baseOutputDir, galleryDir),
                 urlPath: galleryDir
             });
 
