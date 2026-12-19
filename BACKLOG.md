@@ -1,0 +1,77 @@
+# Backlog
+
+Work still to do on the Northwest Vipers site. Newest requests first within each section.
+Tick items off (`- [x]`) or delete them when they're done.
+
+## Committee requests
+
+### 1. Hide match reports until they're ready
+**From:** committee feedback, December 2026
+
+> Is there a way that match reports won't be uploaded to the website unless we define them to be
+> displayed? If a match report isn't updated the day after a game, can it not be displayed until
+> we set it up to be viewed?
+
+Today each match file is both the fixture and the report. Once the date passes, the site links a
+"Match report" from the Fixtures page and lists it in News, even when nothing has been written.
+
+- [ ] Add a `report: true/false` switch to match files, off by default
+  - Off: the game still shows on the schedule (date, opponent, score), with no report link, no News
+    entry and no report page
+  - On: the full report goes live (scoreboard, photos, gallery) and appears in News
+- [ ] Same switch for news articles, so drafts can be saved without going live
+- [ ] Turn it on for every existing report with content; leave the 7 empty 2026 reports off
+      (Mixed Flag 5 and 12 Sep; Youth Kitted 23 Aug and 6 Sep)
+- [ ] Update the "Adding a Match" section of the README
+
+Do this first: it doesn't depend on the editor below, and the editor's form will include the switch.
+
+### 2. An easier way to add match reports and articles
+**From:** committee feedback, December 2026
+
+> Is there an easier way to update match reports/articles on the site rather than having to edit
+> the code? For example, I upload a match report and images and it will do it automatically?
+> Thinking of maintenance for people not familiar with GitHub.
+
+Plan: a content editor that saves to GitHub; the site rebuilds itself in about 3 minutes.
+
+- [ ] Set up **Pages CMS** (free; a `.pages.yml` settings file in the repo) on a test branch
+- [ ] "Match report" form: squad and opponent dropdowns, date, time, home/away, location, score,
+      result, season record, report text, lead photo and gallery photos, "Show match report" switch
+- [ ] "News article" form: title, subtitle, date, squads, image, text, publish switch
+- [ ] Photos save to the match's own folder so the gallery picks them up
+- [ ] Try it end to end, then demo it to the committee
+- [ ] Editors each need a free GitHub account, added to the repo as a collaborator
+- [ ] Write a one-page "how to add a match report" guide for the committee
+
+Alternatives if Pages CMS doesn't suit: Sveltia CMS or Decap CMS (hosted on the site, needs a small
+Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid).
+
+## Site fixes
+
+- [ ] Change `url` in `_src/_data/site.json` from `https://www.northwestvipers.com` to
+      `https://northwestvipers.com` (the `www` address fails with a certificate error; the RSS feed
+      and canonical links use this setting)
+- [ ] DNS: point `www` at `nwvipersfootball-web.github.io` (CNAME) so GitHub adds it to the
+      certificate and redirects it
+- [ ] GitHub Pages settings: turn on **Enforce HTTPS**
+- [ ] Update GitHub Actions to versions that run on Node 24 (deploy logs warn Node 20 is deprecated)
+- [x] Commit and publish the softer body text on content pages
+
+## Content to confirm
+
+- [ ] Training times for Women's Flag and Mixed Flag (currently "To be confirmed")
+- [ ] Kitted quarters: 12 or 15 minutes? (Learn about Kitted Football)
+- [ ] "Our coaches teach safe tackling and blocking technique from day one": confirm with coaches
+- [ ] Write up the 7 empty 2026 match reports, or leave them hidden once item 1 is done
+- [ ] Youth Kitted: does the club still lend kit to youth players?
+
+## Later
+
+- [ ] Gold player names in articles: fill out the rosters in `_src/_data/squads.json`
+      (missing players include Ishy Ahmad, Mike Mallon, Aisling Grieve, Joshua Ferris, Jonbrad
+      Duncan; Youth and Mixed Flag rosters are empty), then re-enable the `playerMatcher` line in the
+      `articleBody` filter in `eleventy.config.js`
+- [ ] 2027 fixtures, once AFI publishes them
+- [ ] Supporters Club members app (on the `supporters-club` branch), waiting on the committee
+- [ ] U17 Next Gen Flag: on hold until further notice
