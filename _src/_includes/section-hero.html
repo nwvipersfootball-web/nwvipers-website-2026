@@ -6,10 +6,12 @@
 </section>
 <script>
   (function () {
-    var images = {{ '/assets/images/hero' | imageList }};
+    // Resized copies of the banner photos: phone-sized on narrow screens, full width otherwise.
+    var images = {{ '/assets/images/hero' | heroImages }};
     if (images && images.length > 0) {
-        var randomImg = images[Math.floor(Math.random() * images.length)];
-        document.getElementById('hero-section').style.backgroundImage = 'url("' + randomImg + '")';
+        var pick = images[Math.floor(Math.random() * images.length)];
+        var src = window.matchMedia('(max-width: 800px)').matches ? pick.s : pick.l;
+        document.getElementById('hero-section').style.backgroundImage = 'url("' + src + '")';
     }
   }) ();
 </script>

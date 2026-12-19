@@ -79,7 +79,7 @@ ready, and the report goes live with the next deploy.
 News articles work the other way round: they're live unless you add `draft: true` to the front matter.
 
 ### Match Photos
-Photos for the match should be stored in the `_src/assets/images/news/match/[squad]/YYYY-MM-DD/` directory. They should be named in the format `YYYY-MM-DD-01.png`, `YYYY-MM-DD-02.png`, etc. The images should be at most 1200px on the long side.
+Photos for the match should be stored in the `_src/assets/images/news/match/[squad]/YYYY-MM-DD/` directory. They should be named in the format `YYYY-MM-DD-01.png`, `YYYY-MM-DD-02.png`, etc. Photos can be any size (PNG or JPEG): see [Photo sizes](#photo-sizes).
 
 The image path in the match report will be used as the thumbnail image for the match report on the news page.
 
@@ -111,4 +111,16 @@ Each line is treated as a paragraph. Be sure to add line breaks between paragrap
 ```
 
 ### Article Images
-Photos for articles should be stored in the `_src/assets/images/news/article/` directory. They should be named in the format `YYYY-MM-DD.jpg`, `YYYY-MM-DD-01.jpg`, etc. The images should be at most 1200px on the long side.
+Photos for articles should be stored in the `_src/assets/images/news/article/` directory. They should be named in the format `YYYY-MM-DD.jpg`, `YYYY-MM-DD-01.jpg`, etc. Photos can be any size (PNG or JPEG): see [Photo sizes](#photo-sizes).
+
+## Photo sizes
+Add photos at whatever size they come off the camera or phone; there's no need to resize them first.
+When the site builds, it makes smaller WebP copies and publishes only those:
+
+- News tiles, lead images, squad cards and banners get copies 400–1600px wide, and each browser picks
+  the one that fits its screen.
+- Match galleries get a 600px thumbnail and a 1600px copy for the photo viewer.
+- The photo viewer and the RSS feed use 1600px copies.
+
+The originals in `_src/assets/images/news/`, `squads/` and `hero/` stay in the repo but aren't
+published. The code is in `lib/photos.js` and the `section_gallery` shortcode in `eleventy.config.js`.

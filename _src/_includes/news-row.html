@@ -14,7 +14,7 @@
 -%}
 <li class="news__row" data-index="{{ index }}" data-tags="{{ article.data.tags | join: ' ' }}"{% if hidden %} hidden{% endif %}>
     <a class="news__row__link flourish--link" href="{{ article.url }}">
-        <span class="news__row__thumb" style="background-image: url('{{ article.data.image | newsImage: article.data.squad, article.url | htmlBaseUrl }}');"></span>
+        <span class="news__row__thumb" style="background-image: url('{{ article.data.image | newsImage: article.data.squad, article.url | photo: 400 | htmlBaseUrl }}');"></span>
         <span class="news__row__body">
             <span class="news__row__title">{{ article.data.title }}</span>
             <span class="news__row__meta">

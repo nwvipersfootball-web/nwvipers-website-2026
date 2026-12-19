@@ -4,6 +4,7 @@ import fs from "fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import { isPublished } from "./lib/publish.js";
+import { resize, resizeImgTags, replacePhotoLinks, RESIZED_ONLY } from "./lib/photos.js";
 
 // Wraps roster player names in <span class="article__player">. Matches full names anywhere in the
 // text, or a bare surname when it's the whole bold phrase and unique across the rosters.
@@ -65,7 +66,11 @@ export default function (eleventyConfig) {
     eleventyConfig.setInputDirectory("_src");
     eleventyConfig.setIncludesDirectory("_includes");
     eleventyConfig.setLayoutsDirectory("_layouts");
-    eleventyConfig.addPassthroughCopy("_src/assets");
+    // Original photos in news/, squads/ and hero/ stay in the repo but aren't published: pages use
+    // the resized copies made by lib/photos.js and the galleries.
+    eleventyConfig.addPassthroughCopy("_src/assets", {
+        filter: (file) => !new RegExp(`(^|/)images/(${RESIZED_ONLY.join("|")})/.+\\.(png|jpe?g)$`, "i").test(file.replace(/\\/g, "/")),
+    });
     eleventyConfig.addPassthroughCopy("_src/js");
     eleventyConfig.addPassthroughCopy("_src/css");
     eleventyConfig.addWatchTarget("_src/css");
@@ -171,27 +176,35 @@ export default function (eleventyConfig) {
         return own;
     });
 
-    eleventyConfig.addFilter("imageList", function (dirPath) {
-        let pathPrefix = "";
-        const prefixArgIdx = process.argv.findIndex(arg => arg.startsWith("--pathprefix"));
-        if (prefixArgIdx > -1) {
-            const arg = process.argv[prefixArgIdx];
-            pathPrefix = arg.includes("=") ? arg.split("=")[1] : process.argv[prefixArgIdx + 1];
-            if (!pathPrefix.startsWith("/")) pathPrefix = "/" + pathPrefix;
-            if (!pathPrefix.endsWith("/")) pathPrefix += "/";
-        }
+    // A resized WebP copy of a photo, for CSS backgrounds (news tiles and rows), e.g.
+    // {{ image | photo: 800 }}. Anything that isn't one of our photos comes back unchanged.
+    eleventyConfig.addAsyncFilter("photo", async function (src, width = 800) {
+        const [copy] = await resize(src, [width], eleventyConfig.directories.output);
+        return copy ? copy.url : src;
+    });
 
-        const fullPath = path.join(process.cwd(), "_src", dirPath);
-        if (!fs.existsSync(fullPath)) return "[]";
-        const files = fs.readdirSync(fullPath).filter(file => /\.(jpe?g|png|webp|avif)$/i.test(file));
-        const urls = files.map(file => {
-            let url = path.join(dirPath, file).replace(/\\/g, '/');
-            if (pathPrefix) {
-                url = pathPrefix + url.replace(/^\//, '');
-            }
-            return url;
-        });
-        return JSON.stringify(urls);
+    // The banner photos in a folder, as JSON for the hero script: a phone-sized and a full-width copy
+    // of each, e.g. [{"s": "/img/…-960w.webp", "l": "/img/…-1920w.webp"}].
+    eleventyConfig.addAsyncFilter("heroImages", async function (dirPath) {
+        const dir = path.join(process.cwd(), "_src", dirPath);
+        if (!fs.existsSync(dir)) return "[]";
+        const files = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();
+        const list = [];
+        for (const f of files) {
+            const sizes = await resize(path.posix.join(dirPath, f), [960, 1920], eleventyConfig.directories.output);
+            if (sizes.length) list.push({ s: sizes[0].url, l: sizes[sizes.length - 1].url });
+        }
+        return JSON.stringify(list);
+    });
+
+    // Every page and the RSS feed: <img> photos from /assets/images get resized copies and a srcset,
+    // and any other link to an original photo points at a resized copy (see lib/photos.js).
+    eleventyConfig.addTransform("photos", async function (content) {
+        const out = this.page.outputPath || "";
+        if (!/\.(html|xml)$/.test(out)) return content;
+        const dir = eleventyConfig.directories.output;
+        const html = out.endsWith(".html") ? await resizeImgTags(content, dir) : content;
+        return replacePhotoLinks(html, dir);
     });
 
     eleventyConfig.addAsyncShortcode("section_gallery", async function (srcDir) {
@@ -227,15 +240,18 @@ export default function (eleventyConfig) {
         for (const [i, file] of files.entries()) {
             const filePath = path.join(fullPath, file);
 
+            // A 600px thumbnail for the grid and a 1600px copy for the photo viewer (same as FULL_WIDTH
+            // in lib/photos.js). WebP only: every current browser shows it.
             let metadata = await Image(filePath, {
-                widths: [600, 1200],
-                formats: ["webp", "jpeg"],
+                widths: [600, 1600],
+                formats: ["webp"],
                 outputDir: path.join(baseOutputDir, galleryDir),
-                urlPath: galleryDir
+                urlPath: galleryDir,
+                sharpWebpOptions: { quality: 78 },
             });
 
             const thumb = metadata.webp[0];
-            const large = metadata.jpeg[metadata.jpeg.length - 1];
+            const large = metadata.webp[metadata.webp.length - 1];
 
             html += `
         <a class="flourish--link gallery__item open-lightbox" href="${large.url}" data-full="${large.url}">
