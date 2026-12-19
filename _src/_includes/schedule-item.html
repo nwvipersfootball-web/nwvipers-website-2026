@@ -1,6 +1,7 @@
 {%- comment -%}
   One fixture row. Used by section-schedule.html inside its loops (include, not render, so it can read
   squads / afiClubs and the loop's variables): item, played, hide, old.
+  A played game links to its report only when the match has `report: true`.
 {%- endcomment -%}
 {%- liquid
   assign f = item.data
@@ -15,13 +16,17 @@
     assign showSquad = true
   endif
   assign venue = f.location | strip
-  if played
+  assign linked = false
+  if played and f.report
+    assign linked = true
+  endif
+  if linked
     assign tag = 'a'
   else
     assign tag = 'article'
   endif
 -%}
-        <{{ tag }} class="schedule__item schedule__item--{{ ha | downcase }}{% if played %} schedule__item--past{% endif %}" data-squad="{{ f.squad }}" data-season="{{ f.date | date: '%Y' }}"{% if old %} data-old{% endif %}{% if played %} href="{{ item.url }}"{% endif %}{% if hide %} hidden{% endif %}>
+        <{{ tag }} class="schedule__item schedule__item--{{ ha | downcase }}{% if played %} schedule__item--past{% endif %}" data-squad="{{ f.squad }}" data-season="{{ f.date | date: '%Y' }}"{% if old %} data-old{% endif %}{% if linked %} href="{{ item.url }}"{% endif %}{% if hide %} hidden{% endif %}>
           <p class="schedule__item__date"><span class="schedule__item__dow">{{ f.date | date: '%a' }}</span> <span class="schedule__item__day">{{ f.date | date: '%-d' }}</span><span class="visually-hidden"> {{ f.date | date: '%B' }}</span></p>
           <span class="schedule__item__crest">
             {%- if f.opponent -%}
@@ -49,7 +54,7 @@
               <span class="schedule__item__time">{{ f.time | default: 'TBC' }}</span>
               {%- endif -%}
             </p>
-            {%- if played %}
+            {%- if linked %}
             <span class="schedule__item__report">Match report →</span>
             {%- elsif f.status == 'provisional' %}
             <span class="schedule__item__status schedule__item__status--provisional">Provisional</span>

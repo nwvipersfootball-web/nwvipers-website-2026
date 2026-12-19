@@ -39,6 +39,7 @@ home: true/false
 location: "VENUE"
 date: 2026-09-06
 time: 14:00
+report: false
 tags:
  - "match"
  - "news"
@@ -67,8 +68,15 @@ image: "/match/[SQUAD-ID]/YYYY-MM-DD/YYYY-MM-DD-01.png"
 The page builds a scoreboard from the front matter: both crests, the score (Vipers first), the result, the
 `subtitle`, home or away, the `location` and the season `record` (after this game). There's no need for a
 snapshot table. The `# [Headline]` line is shown under the scoreboard (leave it as `[Headline]` to hide it),
-and the first photo is the lead image, cropped to 3:2. Section headings with nothing under them are hidden, so
-the template can go live before the write-up is done.
+and the first photo is the lead image, cropped to 3:2. Section headings with nothing under them are hidden.
+
+### Publishing the report
+`report` controls whether the match report goes on the site. Leave it `false` when you add the fixture:
+the game shows on the schedule (and, once played, its score), but there's no "Match report" link, no
+report page and no entry in the News list or RSS feed. Set it to `true` once the write-up and photos are
+ready, and the report goes live with the next deploy.
+
+News articles work the other way round: they're live unless you add `draft: true` to the front matter.
 
 ### Match Photos
 Photos for the match should be stored in the `_src/assets/images/news/match/[squad]/YYYY-MM-DD/` directory. They should be named in the format `YYYY-MM-DD-01.png`, `YYYY-MM-DD-02.png`, etc. The images should be at most 1200px on the long side.

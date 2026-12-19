@@ -1,4 +1,4 @@
-{%- if collections.news.size > 0 -%}
+{%- if collections.newsPublished.size > 0 -%}
   <section class="news">
     <div class="news__content content--wrap">
       <h2 class="news__title filter-header">
@@ -39,7 +39,7 @@
       <ul class="card--list{% if tiered %} news__list--tiered{% endif %}"{% if tiered %} data-large="{{ largeN }}" data-small="{{ smallN }}"{% endif %}>
         {%- liquid
           assign shown = 0
-          for article in collections.news reversed
+          for article in collections.newsPublished reversed
             assign articleDate = article.data.date | date: '%Y-%m-%d'
             if articleDate < now
               if tiered
@@ -68,7 +68,7 @@
         {%- liquid
           assign shown = 0
           assign month = ''
-          for article in collections.news reversed
+          for article in collections.newsPublished reversed
             assign articleDate = article.data.date | date: '%Y-%m-%d'
             if articleDate < now
               assign thisMonth = article.data.date | date: '%B %Y'

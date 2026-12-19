@@ -3,6 +3,7 @@ import path from "node:path";
 import fs from "fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import { isPublished } from "./lib/publish.js";
 
 // Wraps roster player names in <span class="article__player">. Matches full names anywhere in the
 // text, or a bare surname when it's the whole bold phrase and unique across the rosters.
@@ -31,10 +32,14 @@ export default function (eleventyConfig) {
 
     // Configure Eleventy
     eleventyConfig.addPlugin(HtmlBasePlugin);
+    // Published news: match reports with `report: true`, and articles not marked `draft: true`.
+    eleventyConfig.addCollection("newsPublished", (api) =>
+        api.getFilteredByTag("news").filter((item) => isPublished(item.data)));
+
     eleventyConfig.addCollection("newsFeed", (api) => {
         const now = new Date();
         return api.getFilteredByTag("news")
-            .filter((item) => item.date <= now)
+            .filter((item) => isPublished(item.data) && item.date <= now)
             .sort((a, b) => b.date - a.date);
     });
 
@@ -190,6 +195,7 @@ export default function (eleventyConfig) {
     });
 
     eleventyConfig.addAsyncShortcode("section_gallery", async function (srcDir) {
+        if (!srcDir) return ""; // unpublished pages have no URL
         let baseOutputDir = "_site";
         const outputArgIdx = process.argv.findIndex(arg => arg.startsWith("--output"));
         if (outputArgIdx > -1) {

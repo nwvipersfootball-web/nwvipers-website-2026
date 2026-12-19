@@ -12,7 +12,7 @@ This is full-contact American football, played with helmets, shoulder pads and o
 ## What is kitted football?
 Kitted football is the traditional form of American football, the same game played at the highest level in leagues like the NFL. It combines strength, speed and strategy, with players in specialised positions across offence, defence and special teams.
 
-Senior games are played 11 v 11, over four quarters of 12 minutes, with each team battling to move the ball down the field and score touchdowns, field goals and extra points.
+Senior games are played 11 v 11, over four quarters of 12 minutes, with each team battling to move the ball down the field and score touchdowns, field goals and extra points. Youth games are 8 v 8 with no special teams, over two 20-minute halves with a running clock.
 
 ## Positions
 Each side has 11 players on the field, and each position has a specialised job.

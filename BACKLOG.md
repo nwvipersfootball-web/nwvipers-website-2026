@@ -15,14 +15,14 @@ Tick items off (`- [x]`) or delete them when they're done.
 Today each match file is both the fixture and the report. Once the date passes, the site links a
 "Match report" from the Fixtures page and lists it in News, even when nothing has been written.
 
-- [ ] Add a `report: true/false` switch to match files, off by default
+- [x] Add a `report: true/false` switch to match files, off by default
   - Off: the game still shows on the schedule (date, opponent, score), with no report link, no News
     entry and no report page
   - On: the full report goes live (scoreboard, photos, gallery) and appears in News
-- [ ] Same switch for news articles, so drafts can be saved without going live
-- [ ] Turn it on for every existing report with content; leave the 7 empty 2026 reports off
-      (Mixed Flag 5 and 12 Sep; Youth Kitted 23 Aug and 6 Sep)
-- [ ] Update the "Adding a Match" section of the README
+- [x] Same idea for news articles: `draft: true` keeps one off the site
+- [x] Switched on for the 29 reports with a write-up or a full photo gallery; off for the 17
+      without (all Mixed Flag 2026, 4 Women's Flag, 3 Youth Kitted)
+- [x] Update the "Adding a Match" section of the README
 
 Do this first: it doesn't depend on the editor below, and the editor's form will include the switch.
 
@@ -60,11 +60,12 @@ Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid
 
 ## Content to confirm
 
-- [ ] Training times for Women's Flag and Mixed Flag (currently "To be confirmed")
-- [ ] Kitted quarters: 12 or 15 minutes? (Learn about Kitted Football)
-- [ ] "Our coaches teach safe tackling and blocking technique from day one": confirm with coaches
-- [ ] Write up the 7 empty 2026 match reports, or leave them hidden once item 1 is done
-- [ ] Youth Kitted: does the club still lend kit to youth players?
+- [ ] Training times for Women's Flag and Mixed Flag: not known yet, leave as "To be confirmed"
+- [x] Kitted quarters: 12 minutes for senior games, confirmed in the AFI By-Laws (v4.0, Feb 2026, section 3 E.4). Youth games are two 20-minute halves with a running clock (section 3 I.5)
+- [x] "Our coaches teach safe tackling and blocking technique from day one": confirmed
+- [x] Empty 2026 match reports are now hidden (raised by the committee). To show one, write it up and
+      set `report: true`. Mixed Flag 5 and 12 Sep and Youth Kitted 23 Aug and 6 Sep also have no score
+- [x] Youth Kitted: the club lends kit to youth players (added back to the squad page)
 
 ## Later
 
