@@ -52,9 +52,14 @@ Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid
 - [x] Change `url` in `_src/_data/site.json` from `https://www.northwestvipers.com` to
       `https://northwestvipers.com` (the `www` address fails with a certificate error; the RSS feed
       and canonical links use this setting)
-- [ ] DNS: point `www` at `nwvipersfootball-web.github.io` (CNAME) so GitHub adds it to the
-      certificate and redirects it
-- [ ] GitHub Pages settings: turn on **Enforce HTTPS**
+- [ ] DNS: change the `www` CNAME from `northwestvipers.com` to `nwvipersfootball-web.github.io`, so
+      GitHub adds `www` to the certificate (`https://www.northwestvipers.com` gives a certificate
+      error until then; `http://www` already redirects). The domain and its DNS are with
+      **WordPress.com** (Automattic): sign in with the account that owns the domain, then
+      Upgrades → Domains → northwestvipers.com → DNS records → Manage. Leave the four A records alone.
+- [ ] Domain renewal: registration expires **29 July 2027**. Check auto-renew is on and the payment
+      card on the WordPress.com account is still valid
+- [x] GitHub Pages settings: turn on **Enforce HTTPS**
 - [x] Update GitHub Actions to versions that run on Node 24 (deploy logs warn Node 20 is deprecated)
 - [x] Commit and publish the softer body text on content pages
 
