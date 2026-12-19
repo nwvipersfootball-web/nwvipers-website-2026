@@ -49,14 +49,18 @@ Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid
 
 ## Site fixes
 
-- [ ] Change `url` in `_src/_data/site.json` from `https://www.northwestvipers.com` to
+- [x] Change `url` in `_src/_data/site.json` from `https://www.northwestvipers.com` to
       `https://northwestvipers.com` (the `www` address fails with a certificate error; the RSS feed
       and canonical links use this setting)
 - [ ] DNS: point `www` at `nwvipersfootball-web.github.io` (CNAME) so GitHub adds it to the
       certificate and redirects it
 - [ ] GitHub Pages settings: turn on **Enforce HTTPS**
-- [ ] Update GitHub Actions to versions that run on Node 24 (deploy logs warn Node 20 is deprecated)
+- [x] Update GitHub Actions to versions that run on Node 24 (deploy logs warn Node 20 is deprecated)
 - [x] Commit and publish the softer body text on content pages
+
+- [x] Publish resized photos only (pages about 90% lighter; deploys 609 MB -> 85 MB); photo viewer
+      uses 1600px copies; Paolo's Pizzas logo shrunk from 1 MB to 167 KB
+- [x] Remove the disabled FTP workflow, old build script and `blank.txt` placeholders
 
 ## Content to confirm
 
@@ -75,4 +79,6 @@ Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid
       `articleBody` filter in `eleventy.config.js`
 - [ ] 2027 fixtures, once AFI publishes them
 - [ ] Supporters Club members app (on the `supporters-club` branch), waiting on the committee
+      (when it's picked up: `members/src/hero-photos/hero.json` is keyed by original photo URLs,
+      which are no longer published, so it can be removed or rebuilt from the resized copies)
 - [ ] U17 Next Gen Flag: on hold until further notice
