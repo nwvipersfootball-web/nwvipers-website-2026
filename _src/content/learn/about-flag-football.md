@@ -42,7 +42,7 @@ The Vipers enter both: our [Women’s Flag](/squads/womens-flag/) squad reached 
 You must be 16 or over to play flag in AFI competitions. Mixed Flag is open to everyone; Women’s Flag is for women. No experience is needed.
 
 ## What you need
-Boots and a bottle of water. The club has some kit to lend while you get going, and flags and belts are provided at our recreational sessions.
+Boots, a gum shield and a bottle of water. The club has some kit to lend while you get going, and flags and belts are provided at our recreational sessions.
 
 ## The rules
 AFI plays under the official [IFAF rulebook](https://americanfootball.ie/faq/), the rules used by the sport’s international federation. The key thing to know as a beginner: it’s non-contact. There’s no tackling, and a play ends when a defender pulls the ball carrier’s flag.

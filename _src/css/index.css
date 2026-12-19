@@ -43,3 +43,4 @@ theme.flourish;
 @import "./patterns/brand.css" layer(site.patterns);
 @import "./patterns/profile.css" layer(site.patterns);
 @import "./patterns/diagrams.css" layer(site.patterns);
+@import "./patterns/article.css" layer(site.patterns);

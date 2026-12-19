@@ -29,3 +29,62 @@
   width: 30px;
   height: 30px;
 }
+/* Previous / next buttons over the photo's edges, and the "3 / 12" counter */
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &:hover {
+    background: rgba(0, 0, 0, 0.8);
+  }
+  &[hidden] {
+    display: none;
+  }
+}
+
+.lightbox__nav--prev { left: 10px; }
+.lightbox__nav--next { right: 10px; }
+
+.lightbox__nav:focus-visible,
+#close-btn:focus-visible {
+  outline: 3px solid var(--core--color-ui-secondary-s090);
+  outline-offset: 2px;
+}
+
+.lightbox__count {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+
+  &[hidden] {
+    display: none;
+  }
+}

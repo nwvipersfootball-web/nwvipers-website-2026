@@ -7,6 +7,9 @@ squad: false
 tags:
 - "news"
 - "senior-kitted"
+- "womens-flag"
+- "mixed-flag"
+- "youth-kitted"
 date: 2026-12-12
 image: /articles/2026-12-13-01.png
 ---
@@ -34,7 +37,8 @@ With excellent facilities, including the clubhouse and bar, the venue provides a
 
 Dan Danowski, Chairperson of the Northwest Vipers, said:
 
-“This move is about building something lasting for the Vipers. City of Derry Rugby Club gives us a first-class pitch, proper facilities and a home that feels right both on the field and off it. We'll be regular tenants, and with our fixtures and the rugby club's calendar complementing each other, there will be more reasons for players, families and supporters to come through the gates all season. A busy, welcoming club is good for everyone involved, and we believe this partnership will serve both clubs and the wider community well. I've coached Mini Rugby at City of Derry for many years, so I know the club well and what it means to the community. It's a real pleasure to see the Vipers become part of it. Thank you to City of Derry RFC for making us so welcome.”
+> “This move is about building something lasting for the Vipers. City of Derry Rugby Club gives us a first-class pitch, proper facilities and a home that feels right both on the field and off it. We'll be regular tenants, and with our fixtures and the rugby club's calendar complementing each other, there will be more reasons for players, families and supporters to come through the gates all season. A busy, welcoming club is good for everyone involved, and we believe this partnership will serve both clubs and the wider community well. I've coached Mini Rugby at City of Derry for many years, so I know the club well and what it means to the community. It's a real pleasure to see the Vipers become part of it. Thank you to City of Derry RFC for making us so welcome.”
+
 The announcement comes following a hugely successful 2026 season, which saw both the Senior Kitted and Women’s Flag teams reach their respective national championship finals. Securing a home for all four squads represents another major step forward as the club continues to build on that momentum.
 
 The Northwest Vipers would like to extend their sincere thanks to everyone at City of Derry Rugby Club for their support, cooperation and warm welcome. Their support in providing a home for American football in the Northwest is greatly appreciated, and the Vipers look forward to building a strong and positive relationship between the two clubs.

@@ -19,7 +19,8 @@
     font: var(--sem--typo-label-lg);
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: var(--seed--color-ui-primary);
+    /* The club red, lightened to pass WCAG AA (4.5:1) on the dark background */
+    color: oklch(from var(--seed--color-ui-primary) 0.66 c h);
 }
 
 .schedule__item {
@@ -204,7 +205,7 @@ a.schedule__item:hover {
 }
 
 .schedule__item__wl--w {
-    background: #1f8a4c;
+    background: #1b7f45;
 }
 
 .schedule__item__wl--l {

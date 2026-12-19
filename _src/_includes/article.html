@@ -1,0 +1,148 @@
+{%- comment -%}
+    News articles and match reports (anything tagged "news"). Included by layouts/page.html, so it reads the
+    page's own front matter: title, date, squad, tags, and for matches opponent, score, result, home, location.
+    - Meta line: date, squad pill, story type.
+    - Match reports: a scoreboard built from the front matter (opponent, score, result, home, location, record).
+    - Body in a reading-width column; the first "# Headline" is tidied by the articleBody filter.
+    - Previous / next story from the same squad, then the gallery, "More news" and (matches) the squad's fixtures.
+{%- endcomment -%}
+{%- liquid
+    assign sq = squad | articleSquad: tags, squads.list
+    assign squadName = ''
+    if sq != ''
+        assign squadName = squads[sq].name | default: sq | replace: '-', ' ' | titleCase
+    endif
+    assign isMatch = false
+    if tags contains 'match'
+        assign isMatch = true
+    endif
+    assign sc = score | scoreParts
+    if home
+        assign ha = 'Home'
+    else
+        assign ha = 'Away'
+    endif
+    assign nb = collections.newsFeed | squadNeighbours: page.url, sq
+    assign related = collections.newsFeed | relatedNews: page.url, sq, 4
+    assign upNext = collections.match | nextFixture: sq
+-%}
+<section class="page-content content--wrap article">
+  <div class="article__layout">
+    <div class="article__column">
+        <p class="article__meta">
+            <time datetime="{{ date | date: '%Y-%m-%d' }}">{{ date | date: '%a %-d %b %Y' }}</time>
+            {%- if squadName != '' %}
+            <a class="news__row__squad" href="/squads/{{ sq }}/">{% include 'icon.html', icon: sq %}{{ squadName }}</a>
+            {%- endif %}
+            <span>{% if isMatch %}Match report{% else %}News{% endif %}</span>
+        </p>
+
+        {%- if isMatch and sc %}
+        <div class="scoreboard{% if result %} scoreboard--{{ result | downcase }}{% endif %}">
+            <div class="scoreboard__team">
+                <img src="{{ '/assets/afi-logos/northwest-vipers.png' | htmlBaseUrl }}" alt="">
+                <span>Northwest Vipers</span>
+            </div>
+            <div class="scoreboard__middle">
+                <p class="scoreboard__score">
+                    <span class="visually-hidden">Final score: </span><span>{{ sc[0] }}</span><span class="scoreboard__dash" aria-hidden="true">–</span><span class="visually-hidden"> to </span><span>{{ sc[1] }}</span>
+                </p>
+                {%- if result %}
+                <p class="scoreboard__result">{% case result %}{% when 'W' %}Win{% when 'L' %}Loss{% else %}Draw{% endcase %}</p>
+                {%- endif %}
+            </div>
+            <div class="scoreboard__team">
+                {%- if opponent %}<img src="{{ '/assets/afi-logos/' | append: opponent | append: '.png' | htmlBaseUrl }}" alt="">{% endif %}
+                <span>{{ afiClubs.profile[opponent].name | default: 'Opponent' }}</span>
+            </div>
+            <p class="scoreboard__meta">
+                {%- if subtitle %}<span>{{ subtitle }}</span>{% endif -%}
+                <span>{{ ha }}</span>
+                {%- if location %}<span class="scoreboard__venue">{% include 'icon.html', icon: 'location' %}{{ location }}</span>{% endif -%}
+                {%- if record %}<span>Season record {{ record }}</span>{% endif -%}
+            </p>
+        </div>
+        {%- endif %}
+
+        <div class="article__body">
+            {{ content | articleBody: title, squads }}
+        </div>
+
+        {%- if nb.older or nb.newer %}
+        <nav class="article__nav" aria-label="{% if squadName != '' %}More {{ squadName }} stories{% else %}More stories{% endif %}">
+            {%- if nb.older %}
+            <a class="article__nav__link article__nav__link--older flourish--link" href="{{ nb.older.url }}">
+                <span>← Previous</span>
+                <strong>{{ nb.older.data.title }}</strong>
+            </a>
+            {%- endif %}
+            {%- if nb.newer %}
+            <a class="article__nav__link article__nav__link--newer flourish--link" href="{{ nb.newer.url }}">
+                <span>Next →</span>
+                <strong>{{ nb.newer.data.title }}</strong>
+            </a>
+            {%- endif %}
+        </nav>
+        {%- endif %}
+        <p class="article__all"><a href="/news/">← All news</a></p>
+    </div>
+
+    {%- comment -%} Wide screens only: balances the reading column. Narrower screens get "More news" tiles below instead. {%- endcomment -%}
+    <aside class="article__aside" aria-label="Related">
+        {%- if upNext %}
+        <h2 class="article__aside__title">Up next</h2>
+        {%- liquid
+            assign nf = upNext.data
+            if nf.home
+                assign nfHa = 'Home'
+            else
+                assign nfHa = 'Away'
+            endif
+        -%}
+        <a class="article__upnext" href="/schedule/?squad={{ sq }}">
+            {%- if nf.opponent %}
+            <img src="{{ '/assets/afi-logos/' | append: nf.opponent | append: '.png' | htmlBaseUrl }}" alt="">
+            {%- endif %}
+            <span>
+                <strong>{% if nf.opponent %}{{ afiClubs.profile[nf.opponent].name }}{% else %}To be decided{% endif %}</strong>
+                <span>{{ nf.date | date: '%a %-d %b' }} · {{ nf.time | default: 'TBC' }} · {{ nfHa }}</span>
+                {%- if nf.location %}<span>{{ nf.location }}</span>{% endif %}
+            </span>
+        </a>
+        {%- endif %}
+        {%- if related.size > 0 %}
+        <h2 class="article__aside__title">{% if squadName != '' %}More {{ squadName }} news{% else %}More news{% endif %}</h2>
+        <ul class="article__related">
+            {%- for item in related %}
+            <li>
+                <a class="article__related__link" href="{{ item.url }}">
+                    <img src="{{ item.data.image | newsImage: item.data.squad, item.url | htmlBaseUrl }}" alt="" loading="lazy">
+                    <span>
+                        <strong>{{ item.data.title }}</strong>
+                        <time datetime="{{ item.data.date | date: '%Y-%m-%d' }}">{{ item.data.date | date: '%a %-d %b %Y' }}</time>
+                    </span>
+                </a>
+            </li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
+        <p class="article__aside__all"><a href="/news/">All news →</a></p>
+    </aside>
+  </div>
+</section>
+{% section_gallery page.url %}
+{%- if related.size > 0 %}
+<section class="news news--related">
+    <div class="content--wrap">
+        <h2>More news</h2>
+        <ul class="card--list">
+            {%- for item in related limit: 3 %}
+            {% render 'news-card.html', article: item, size: 'large' %}
+            {%- endfor %}
+        </ul>
+    </div>
+</section>
+{%- endif %}
+{%- if isMatch and sq != '' %}
+{% include "section-schedule.html", squad: sq %}
+{%- endif %}

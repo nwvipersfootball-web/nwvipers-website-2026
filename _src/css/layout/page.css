@@ -76,6 +76,10 @@
 
 @media (max-width: 768px) {
     .page-content {
+        /* Narrow screens: a smaller gap after the row labels, so the values don't wrap */
+        table tr > :first-child {
+            padding-inline-end: 1.25rem;
+        }
         img {
             float: none;
             width: 100%;

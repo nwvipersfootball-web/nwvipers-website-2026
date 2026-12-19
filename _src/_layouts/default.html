@@ -15,11 +15,14 @@
         </main>
         {% render "site-footer.html", site: site %}
     </div>
-    <dialog id="lightbox">
+    <dialog id="lightbox" aria-label="Photo viewer">
         <form method="dialog">
-            <button id="close-btn">✕</button>
+            <button id="close-btn" aria-label="Close">✕</button>
         </form>
+        <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <img src="" alt="" id="lightbox-img">
+        <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <p class="lightbox__count" aria-live="polite"></p>
     </dialog>
     <script src="/js/index.js?{% version %}"></script>
 </body>

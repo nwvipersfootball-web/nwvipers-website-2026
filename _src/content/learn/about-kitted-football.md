@@ -96,7 +96,7 @@ The finals are played in July. The Vipers play in Division 1 and reached the 202
 No matter your background, whether it’s rugby, GAA, soccer or nothing at all, there’s a position for you. Our coaches will take you through the fundamentals.
 
 ## What you need
-The club provides helmets and shoulder pads. You’ll need your own boots, gum shield, leg pads and girdle.
+The club provides helmets and shoulder pads. You’ll need your own boots, gum shield and leg pads.
 
 ## Safety
 Kitted football is a contact sport, and player safety comes first. Our coaches teach safe tackling and blocking technique from day one, and the club follows AFI’s [concussion protocol](https://americanfootball.ie/afi-concussion-protocol-2020/).

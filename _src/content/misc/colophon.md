@@ -1,27 +1,31 @@
 ---
-title: "Colophon"
-layout: "page"
-permalink: "/colophon/"
+title: Colophon
+layout: page
+permalink: /colophon/
+subtitle: How this site is made
+squad: false
 ---
 
-<h1 class="typo-display-lg">Typography Display Large</h1>
-<h1 class="typo-display-md">Typography Display Medium</h1>
-<h1 class="typo-display-sm">Typography Display Small</h1>
+## Design
+The Northwest Vipers brand and logo, and this website, were designed by [Dan Danowski](https://dan.danow.ski/).
 
-<p class="typo-body-lg">Typography Body Large</p>
-<p class="typo-body-md">Typography Body Medium</p>
-<p class="typo-body-sm">Typography Body Small</p>
-<p class="typo-body-xs">Typography Body Extra Small</p>
+## Photography
+Photos are by the Northwest Vipers, unless a photo carries a photographer's watermark.
 
-<h1 class="typo-headline-lg">Typography Headline Large</h1>
-<h1 class="typo-headline-md">Typography Headline Medium</h1>
-<h1 class="typo-headline-sm">Typography Headline Small</h1>
+## Typefaces
+Headings are set in **Supercharge**, and body text in **[Saira](https://fonts.google.com/specimen/Saira)**, served by Google Fonts.
 
-<p class="typo-title-lg">Typography Title Large</p>
-<p class="typo-title-md">Typography Title Medium</p>
-<p class="typo-title-sm">Typography Title Small</p>
+## Built with
+The site is built with [Eleventy](https://www.11ty.dev/), which turns plain text files into a fast, static website, with its image and RSS add-ons. There are no tracking or advertising scripts.
 
-<p class="typo-label-lg">Typography Label Large</p>
-<p class="typo-label-md">Typography Label Medium</p>
-<p class="typo-label-sm">Typography Label Small</p>
+## Hosting
+The site is hosted on [GitHub Pages](https://pages.github.com/).
 
+## Logos and club information
+The Northwest Vipers name, logo and brand belong to the club; see [Brand & logos](/brand/) for how to use them. Opponent crests and club links come from [American Football Ireland](https://americanfootball.ie/).
+
+## Accessibility
+We aim to meet the [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/) AA standard, and the site's colours have been checked against it. If something is hard to read or use, please [let us know](/contact/).
+
+## News feed
+Follow our news in any feed reader with the [RSS feed](/news/feed.xml).

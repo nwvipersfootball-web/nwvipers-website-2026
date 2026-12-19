@@ -30,33 +30,28 @@ Match reports are stored in the `_src/content/news/match/[squad]/` directory. Th
 ```markdown
 ---
 layout: page
-title: "HEADLINE"
-subtitle: "Match Report"
+title: "Vipers vs. OPPONENT"
+subtitle: "Game Week 4"
 opponent: "OPPONENT-ID"
 squad: "SQUAD-ID"
 type: "[league|tournament|friendly]"
 home: true/false
+location: "VENUE"
 date: 2026-09-06
+time: 14:00
 tags:
  - "match"
  - "news"
  - "SQUAD-ID"
-image: "/news/match/[SQUAD-ID]/YYYY-MM-DD/YYYY-MM-DD-01.png"
+result: W/L/D
+score: 21-14
+record: "5-2"
+image: "/match/[SQUAD-ID]/YYYY-MM-DD/YYYY-MM-DD-01.png"
 ---
 
 # [Headline]
 
 ![Vipers in action]({{ image | prepend: '/assets/images/news' }})
-
-## Match Snapshot
-| | |
-| --- | --- |
-| Date | [DATE] |
-| Gameweek | [GAMEWEEK] |
-| Opponent | [OPPONENT FULL NAME] |
-| Venue | [VENUE] |
-| Final Score | [FINAL-SCORE] |
-| Season Record | [SEASON-RECORD] |
 
 ## Opening Overview
 
@@ -68,6 +63,12 @@ image: "/news/match/[SQUAD-ID]/YYYY-MM-DD/YYYY-MM-DD-01.png"
 
 ## Closing & Next Fixture
 ```
+
+The page builds a scoreboard from the front matter: both crests, the score (Vipers first), the result, the
+`subtitle`, home or away, the `location` and the season `record` (after this game). There's no need for a
+snapshot table. The `# [Headline]` line is shown under the scoreboard (leave it as `[Headline]` to hide it),
+and the first photo is the lead image, cropped to 3:2. Section headings with nothing under them are hidden, so
+the template can go live before the write-up is done.
 
 ### Match Photos
 Photos for the match should be stored in the `_src/assets/images/news/match/[squad]/YYYY-MM-DD/` directory. They should be named in the format `YYYY-MM-DD-01.png`, `YYYY-MM-DD-02.png`, etc. The images should be at most 1200px on the long side.

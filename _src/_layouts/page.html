@@ -2,8 +2,12 @@
 layout: default
 bodyClassName: bodyClassName
 ---
+{%- if tags contains 'news' -%}
+{% include "article.html" %}
+{%- else -%}
 <section class="page-content content--wrap">
     {{ content | demoteH1 }}
 </section>
 {% section_gallery page.url %}
 {% include "section-schedule.html", squad: squad %}
+{%- endif %}
