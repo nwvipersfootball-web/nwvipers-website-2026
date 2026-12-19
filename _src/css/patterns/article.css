@@ -129,14 +129,6 @@
 
 /* The story itself */
 .article__body {
-    /* Body copy a step down from white, so bold text (white, heavier) stands out. */
-    color: oklch(from var(--seed--color-ui-neutral) 0.85 c h);
-
-    strong {
-        color: var(--core--color-ui-neutral-n099);
-        font-weight: 700;
-    }
-
     /* Roster player names (articleBody filter) */
     .article__player {
         color: var(--core--color-ui-secondary-s090);

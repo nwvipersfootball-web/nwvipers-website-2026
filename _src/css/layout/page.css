@@ -2,6 +2,14 @@
     padding-block-start: var(--core--spacing-4xl);
     padding-block-end: var(--core--spacing-4xl);
 
+    /* Body copy a step down from white, so bold text (white, heavier) stands out. */
+    color: oklch(from var(--seed--color-ui-neutral) 0.85 c h);
+
+    strong {
+        color: var(--core--color-ui-neutral-n099);
+        font-weight: 700;
+    }
+
     /* Article headline (the "# Headline" in the markdown, turned into an h2 by the demoteH1 filter) */
     h1,
     h2.page-headline {
