@@ -11,6 +11,7 @@ media:
     input: _src/assets/images
     output: /assets/images
     categories: [image]
+    rename: safe # uploads get web-safe names: no spaces or brackets
 
 content:
   - name: matches
