@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Northwest Vipers",
+  "short_name": "Vipers",
+  "description": "News, fixtures and results from the Northwest Vipers American Football Club.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0c0d",
+  "theme_color": "#C21E3A",
+  "lang": "en-GB",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Fixtures and results", "short_name": "Fixtures", "url": "/schedule/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "News", "url": "/news/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

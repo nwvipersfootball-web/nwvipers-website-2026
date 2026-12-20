@@ -76,8 +76,29 @@ Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid
       set `report: true`. Mixed Flag 5 and 12 Sep and Youth Kitted 23 Aug and 6 Sep also have no score
 - [x] Youth Kitted: the club lends kit to youth players (added back to the squad page)
 
+- [x] Phone app: the site can be added to the home screen (Vipers icon, opens full screen) and
+      pages already visited open without a signal. Files in `_src/pwa/`; offline page `/offline/`
+- [x] CSS and JS links share one version number per build, so browsers stop re-downloading the
+      stylesheet on every page
+
 ## Later
 
+- [ ] Phone notifications without the Supporters Club, for anyone who taps "Get notifications"
+      (no account needed):
+  - **Game day:** the evening before home games
+  - **New articles:** when a news article goes live (they're rare, so it won't be noisy)
+  - How: GitHub Pages can't send notifications by itself. Something has to store who signed up and
+    send them: a small free **Cloudflare Worker** (the Supporters Club app's reminder code can be
+    reused) or a hosted service such as **OneSignal** (free tier, adds their script to the site)
+  - New articles: the Worker checks `/news/feed.xml` every few minutes and notifies once per new
+    entry. Only published items are in the feed, so drafts and hidden match reports never trigger
+    one, and nothing extra is needed when publishing. The notification opens the article
+  - The site's service worker (`_src/pwa/sw.js`) needs the `push` and `notificationclick` handlers
+    (copy them from the `supporters-club` branch), plus the sign-up button (Fixtures and News pages)
+  - iPhones only get notifications once the site is added to the home screen (iOS 16.4+)
+  - Decide: home games only or all games; do match reports count as new articles; let people pick
+    game reminders, news or both, and which squads?
+  - If the Supporters Club goes ahead later, it should use the same notifications rather than its own
 - [ ] Gold player names in articles: fill out the rosters in `_src/_data/squads.json`
       (missing players include Ishy Ahmad, Mike Mallon, Aisling Grieve, Joshua Ferris, Jonbrad
       Duncan; Youth and Mixed Flag rosters are empty), then re-enable the `playerMatcher` line in the

@@ -73,6 +73,8 @@ export default function (eleventyConfig) {
     });
     eleventyConfig.addPassthroughCopy("_src/js");
     eleventyConfig.addPassthroughCopy("_src/css");
+    // App manifest, service worker and icons live at the site root.
+    eleventyConfig.addPassthroughCopy({ "_src/pwa": "/" });
     eleventyConfig.addWatchTarget("_src/css");
     // Template
     eleventyConfig.setLiquidOptions({
@@ -268,8 +270,10 @@ export default function (eleventyConfig) {
         return html;
     });
 
-    // Create a version string based on the current date/time
-    eleventyConfig.addShortcode("version", () => {
-        return `v=${Date.now()}`;
-    });
+    // Version string for the CSS and JS links: one per build, so every page shares the same
+    // address (browsers keep one copy) and each publish gets a fresh one.
+    const buildVersion = `v=${Date.now()}`;
+    eleventyConfig.addShortcode("version", () => buildVersion);
+    // True on the dev server (npm run dev:11ty), which leaves the service worker off.
+    eleventyConfig.addGlobalData("serving", process.env.ELEVENTY_RUN_MODE === "serve");
 };

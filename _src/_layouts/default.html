@@ -25,6 +25,12 @@
         <p class="lightbox__count" aria-live="polite"></p>
     </dialog>
     <script src="/js/index.js?{% version %}"></script>
+    {%- if serving %}
+    <!-- Dev server: no service worker, so CSS and JS edits always show (removes one left from a build). -->
+    <script>if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });</script>
+    {%- else %}
+    <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});</script>
+    {%- endif %}
 </body>
 
 </html>

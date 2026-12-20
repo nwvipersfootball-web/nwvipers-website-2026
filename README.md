@@ -124,3 +124,13 @@ When the site builds, it makes smaller WebP copies and publishes only those:
 
 The originals in `_src/assets/images/news/`, `squads/` and `hero/` stay in the repo but aren't
 published. The code is in `lib/photos.js` and the `section_gallery` shortcode in `eleventy.config.js`.
+
+## Phone app (installable site)
+
+The site can be added to a phone's home screen and opens like an app. Pages someone has already
+visited still open without a signal; anything else shows the offline page (`/offline/`).
+
+- `_src/pwa/` is copied to the site root: `manifest.webmanifest` (name, colours, icons, shortcuts),
+  `sw.js` (the service worker that saves pages and files) and the app icons
+- Nothing to do when adding content: new pages are saved on phones as people visit them
+- After a big redesign, change `VERSION` at the top of `sw.js` to clear every phone's saved copies
