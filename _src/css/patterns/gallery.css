@@ -35,6 +35,11 @@
 
 @container contentWrap (max-width: 600px) {
     .gallery__grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--core--spacing-sm);
+    }
+    .gallery__item {
+        height: auto;
+        aspect-ratio: 1;
     }
 }

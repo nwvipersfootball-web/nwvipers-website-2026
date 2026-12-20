@@ -241,6 +241,16 @@
     height: auto;
     aspect-ratio: 4 / 3;
 }
+/* Phones: three small square thumbnails a row (tap one for the photo viewer) */
+@container contentWrap (max-width: 600px) {
+    .article ~ .gallery .gallery__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--core--spacing-sm);
+    }
+    .article ~ .gallery .gallery__item {
+        aspect-ratio: 1;
+    }
+}
 
 /* "More news" after the story */
 .news--related {

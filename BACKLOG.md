@@ -35,22 +35,28 @@ Do this first: it doesn't depend on the editor below, and the editor's form will
 
 Plan: a content editor that saves to GitHub; the site rebuilds itself in about 3 minutes.
 
-- [x] Site ready for an editor (branch `cms-poc`): lead photo comes from the `image` setting (no template
-      code in the text), shared settings moved to folder data files, gallery can be a list of photos
-- [x] `.pages.yml` with the two forms
-- [ ] Push `cms-poc`; sign in to GitHub as `nwvipersfootball-web` (Continue with Google) and install the
-      Pages CMS app on the repo; open the `cms-poc` branch in Pages CMS
-- [ ] Set up **Pages CMS** (free; a `.pages.yml` settings file in the repo) on a test branch
-- [ ] "Match report" form: squad and opponent dropdowns, date, time, home/away, location, score,
-      result, season record, report text, lead photo and gallery photos, "Show match report" switch
-- [ ] "News article" form: title, subtitle, date, squads, image, text, publish switch
-- [ ] Photos save to the match's own folder so the gallery picks them up
-- [ ] Try it end to end, then demo it to the committee
-- [ ] Editors each need a free GitHub account, added to the repo as a collaborator
-- [ ] Write a one-page "how to add a match report" guide for the committee
+- [x] Site ready for an editor: lead photo comes from the `image` setting (no template code in the
+      text), shared settings moved to folder data files, gallery can be a list of photos
+- [x] `.pages.yml` with the match report and news article forms, both with a Published switch
+- [x] Pages CMS installed on the club repo (club GitHub account, Continue with Google)
+- [x] Tried end to end on a test branch, then merged (20 December 2026)
+- [x] Committee guide: "Updating the Vipers website" (Claude doc, sent to testers)
+- [x] Editors invited by email from Pages CMS; no GitHub account needed
+- [ ] Testers' feedback: adjust the forms or the guide
+- [ ] Demo to the committee
 
 Alternatives if Pages CMS doesn't suit: Sveltia CMS or Decap CMS (hosted on the site, needs a small
 Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid).
+
+### 3. The site and the club's social media
+**From:** December 2026: the club posts often on social media, including in-game updates and scores.
+
+- Instagram strip on the home page: built, then dropped for now. Behold's free feed only refreshes
+  daily, so in-game posts and scores would be stale. The work is in `git stash` ("Instagram strip").
+- [ ] Post new site stories to social media automatically from `/news/feed.xml` with a feed-to-social
+      tool (dlvr.it, Zapier, Make, IFTTT or Buffer): best on Facebook (link preview); on Instagram as a
+      photo and caption only. Set up in the tool with the club's accounts; no site changes
+- [ ] Maybe: show an in-progress score on the schedule, updated from Pages CMS during the game
 
 ## Site fixes
 
