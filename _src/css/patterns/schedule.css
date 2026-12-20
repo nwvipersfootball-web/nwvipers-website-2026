@@ -164,13 +164,17 @@ a.schedule__item:hover {
 .schedule__item__main {
     display: flex;
     align-items: center;
-    gap: var(--core--spacing-sm);
+    gap: var(--core--spacing-md);
     font-size: 1.05rem;
     font-weight: 700;
 }
 
+/* Fixed width, right-aligned, so the Home/Away badges line up in a column down the list */
 .schedule__item__score {
     font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    min-width: 5.5ch;
+    text-align: right;
 }
 
 /* Home / Away badge */
@@ -345,6 +349,35 @@ a.schedule__item:hover .schedule__item__report {
     letter-spacing: .02em;
     text-transform: uppercase;
     color: var(--core--color-ui-secondary-s080);
+}
+
+/* The squad's season record, on the right of the season heading. The heading sticks below the
+   fixtures bar (its height, --schedule-bar-h, is kept up to date by the script in
+   section-schedule.html) until the next season's heading takes its place. */
+.schedule__season {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--core--spacing-md);
+    position: sticky;
+    top: calc(var(--site-header-h, 72px) + var(--schedule-bar-h, 0px));
+    z-index: 9;
+    padding-top: var(--core--spacing-sm);
+    background: var(--sem--color-surface);
+}
+
+.schedule__season__record[hidden] {
+    display: none;
+}
+
+.schedule__season__label {
+    font-size: .75rem;
+    letter-spacing: .08em;
+    color: var(--core--color-ui-neutral-n070);
+}
+
+.schedule__season__wl {
+    font-variant-numeric: tabular-nums;
 }
 
 .schedule__season ~ .schedule__season {

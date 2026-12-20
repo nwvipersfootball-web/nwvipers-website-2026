@@ -48,7 +48,7 @@
           <div class="schedule__item__right">
             <p class="schedule__item__main"><span class="schedule__item__ha schedule__item__ha--{{ ha | downcase }}">{{ ha }}</span>
               {%- if played and f.result -%}
-              <span class="schedule__item__wl schedule__item__wl--{{ f.result | downcase }}">{{ f.result }}</span><span class="schedule__item__score">{{ f.score | remove: ' ' | replace: '-', '–' }}</span>
+              <span class="schedule__item__score">{{ f.score | remove: ' ' | replace: '-', '–' }}</span><span class="schedule__item__wl schedule__item__wl--{{ f.result | downcase }}">{{ f.result }}</span>
               {%- elsif played -%}
               {%- else -%}
               <span class="schedule__item__time">{{ f.time | default: 'TBC' }}</span>

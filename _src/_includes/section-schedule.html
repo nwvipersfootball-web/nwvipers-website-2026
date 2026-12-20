@@ -72,7 +72,7 @@
       </div>
       {%- endunless %}
       {%- if season != lastSeason %}
-      <h3 class="schedule__season" data-season="{{ season }}"{% if hide %} hidden{% endif %}>{{ season }} season</h3>
+      {%- include 'schedule-season.html' %}
       {%- assign lastSeason = season -%}
       {%- endif %}
       <div class="schedule__month"{% if hide %} hidden{% endif %}>
@@ -115,7 +115,7 @@
       </div>
       {%- endunless %}
       {%- if season != lastSeason %}
-      <h3 class="schedule__season" data-season="{{ season }}"{% if hide %} hidden{% endif %}>{{ season }} season</h3>
+      {%- include 'schedule-season.html' %}
       {%- assign lastSeason = season -%}
       {%- endif %}
       <div class="schedule__month"{% if hide %} hidden{% endif %}>
@@ -145,6 +145,8 @@
     const root = document.currentScript.previousElementSibling;
     const limit = parseInt(root.dataset.limit || '0', 10) || Infinity;
     const bar = root.querySelector('.schedule__title');
+    // The season headings stick just below this bar, which wraps to more lines on narrow screens.
+    new ResizeObserver(() => root.style.setProperty('--schedule-bar-h', bar.offsetHeight + 'px')).observe(bar);
     const squadBtns = root.querySelectorAll('.schedule-filters .filter-btn');
     const viewBtns = root.querySelectorAll('.schedule-view .filter-btn');
     const lists = root.querySelectorAll('.schedule__list[data-view]');
@@ -176,6 +178,12 @@
         });
         const older = list.querySelector('.schedule__older');
         if (older) older.hidden = hiddenOld === 0;
+      });
+      // One squad chosen: show its record for each season (see schedule-season.html).
+      if (squadBtns.length) root.querySelectorAll('.schedule__season__record').forEach((r) => {
+        const rec = state.squad === 'all' ? '' : r.getAttribute('data-record-' + state.squad) || '';
+        r.querySelector('.schedule__season__wl').textContent = rec;
+        r.hidden = !rec;
       });
       // One squad chosen: drop the squad name from each row.
       if (squadBtns.length) root.classList.toggle('schedule--one-squad', state.squad !== 'all');

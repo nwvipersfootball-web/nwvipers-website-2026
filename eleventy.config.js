@@ -188,6 +188,20 @@ export default function (eleventyConfig) {
         return value.replace(/\w\S*/g, function (txt) { return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase(); });
     });
 
+    // A squad's win–loss record for one season, from the results entered (friendlies don't count),
+    // e.g. "8–2", or "8–2–1" with draws. "" before its first result.
+    eleventyConfig.addFilter("seasonRecord", function (matches, season, squad) {
+        const n = { W: 0, L: 0, D: 0 };
+        for (const m of matches || []) {
+            const d = m.data;
+            if (d.squad !== squad || d.type === "friendly" || !n.hasOwnProperty(d.result)) continue;
+            if (new Date(d.date).getUTCFullYear() !== Number(season)) continue;
+            n[d.result]++;
+        }
+        if (!n.W && !n.L && !n.D) return "";
+        return [n.W, n.L].concat(n.D ? [n.D] : []).join("–");
+    });
+
     // News tile image: the article's own image if the file exists; otherwise the first picture in the
     // match's image folder; otherwise a photo of the squad, or of any squad for club-wide stories
     // (picked from the URL so tiles don't all match).

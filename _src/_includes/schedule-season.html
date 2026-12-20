@@ -1,0 +1,17 @@
+{%- comment -%}
+  A season heading in the fixtures list (section-schedule.html), with the squad's win–loss record on
+  the right when one squad is showing. With every squad showing, each squad's record waits in a
+  data-record-<squad> attribute for the squad filter to pick.
+{%- endcomment -%}
+{%- liquid
+  assign showRecord = ''
+  if squad != 'all'
+    assign showRecord = collections.match | seasonRecord: season, squad
+  endif
+-%}
+      <h3 class="schedule__season" data-season="{{ season }}"{% if hide %} hidden{% endif %}>
+        <span>{{ season }} season</span>
+        <span class="schedule__season__record"
+          {%- if squad == 'all' %}{% for sq in squads.list %}{% assign rec = collections.match | seasonRecord: season, sq %}{% if rec != '' %} data-record-{{ sq }}="{{ rec }}"{% endif %}{% endfor %}{% endif %}
+          {%- if showRecord == '' %} hidden{% endif %}><span class="schedule__season__label">Record</span> <span class="schedule__season__wl">{{ showRecord }}</span></span>
+      </h3>
