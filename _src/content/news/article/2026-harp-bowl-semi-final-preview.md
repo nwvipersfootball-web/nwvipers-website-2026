@@ -1,17 +1,14 @@
 ---
-layout: page
-bodyClassName: news-article
+published: true
 title: Northwest Vipers vs. Rhinos Gameday Preview
 subtitle: Support the Northwest Vipers Senior Kitted Team!
 squad: "senior-kitted"
 tags:
-- "news"
 - "senior-kitted"
 date: 2026-06-25
 image: /articles/2026-harp-bowl-semi-final-preview.png
+imageAlt: "Vipers vs. Rhinos Match Preview"
 ---
-
-![Vipers vs. Rhinos Match Preview]({{ image | prepend: '/assets/images/news' }})
 
 # Northwest Vipers Set for Harp Bowl Semi-Final Showdown Against West Dublin Rhinos
 

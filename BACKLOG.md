@@ -19,7 +19,7 @@ Today each match file is both the fixture and the report. Once the date passes, 
   - Off: the game still shows on the schedule (date, opponent, score), with no report link, no News
     entry and no report page
   - On: the full report goes live (scoreboard, photos, gallery) and appears in News
-- [x] Same idea for news articles: `draft: true` keeps one off the site
+- [x] Same idea for news articles: only `published: true` ones go on the site (was `draft: true`)
 - [x] Switched on for the 29 reports with a write-up or a full photo gallery; off for the 17
       without (all Mixed Flag 2026, 4 Women's Flag, 3 Youth Kitted)
 - [x] Update the "Adding a Match" section of the README
@@ -35,6 +35,11 @@ Do this first: it doesn't depend on the editor below, and the editor's form will
 
 Plan: a content editor that saves to GitHub; the site rebuilds itself in about 3 minutes.
 
+- [x] Site ready for an editor (branch `cms-poc`): lead photo comes from the `image` setting (no template
+      code in the text), shared settings moved to folder data files, gallery can be a list of photos
+- [x] `.pages.yml` with the two forms
+- [ ] Push `cms-poc`; sign in to GitHub as `nwvipersfootball-web` (Continue with Google) and install the
+      Pages CMS app on the repo; open the `cms-poc` branch in Pages CMS
 - [ ] Set up **Pages CMS** (free; a `.pages.yml` settings file in the repo) on a test branch
 - [ ] "Match report" form: squad and opponent dropdowns, date, time, home/away, location, score,
       result, season record, report text, lead photo and gallery photos, "Show match report" switch
@@ -48,6 +53,8 @@ Alternatives if Pages CMS doesn't suit: Sveltia CMS or Decap CMS (hosted on the 
 Cloudflare sign-in service), or TinaCMS / CloudCannon (email logins, mostly paid).
 
 ## Site fixes
+
+- [ ] RSS feed listed the 20 *oldest* stories (fixed on `cms-poc`; publish with it or on its own)
 
 - [x] Change `url` in `_src/_data/site.json` from `https://www.northwestvipers.com` to
       `https://northwestvipers.com` (the `www` address fails with a certificate error; the RSS feed

@@ -1,20 +1,17 @@
 ---
-layout: page
-bodyClassName: news-article
+published: true
 title: Northwest Vipers announce City Of Derry RFC as 2027 Home Ground
 subtitle: We are back at City of Derry RFC!
 squad: false
 tags:
-- "news"
 - "senior-kitted"
 - "womens-flag"
 - "mixed-flag"
 - "youth-kitted"
 date: 2026-12-12
 image: /articles/2026-12-13-01.png
+imageAlt: "Vipers return to City of Derry RFC!"
 ---
-
-![Vipers return to City of Derry RFC!]({{ image | prepend: '/assets/images/news' }})
 
 # Northwest Vipers announce City Of Derry RFC as 2027 Home Ground!
 

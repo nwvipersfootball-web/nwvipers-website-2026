@@ -26,6 +26,13 @@ function playerMatcher(squads) {
     };
 }
 
+// A news photo's site path. Older files store it under /assets/images/news ("/match/…/01.png"); the
+// CMS stores the full path ("/assets/images/news/01.jpg"). Both come back as the full path.
+function newsPhotoPath(image) {
+    const p = String(image || "");
+    return p.startsWith("/assets/") ? p : "/assets/images/news/" + p.replace(/^\//, "");
+}
+
 export default function (eleventyConfig) {
     // The style guide (a type-scale preview) is only for working on the site: the local server
     // serves it at /styleguide/, and builds for publishing leave it out.
@@ -33,7 +40,7 @@ export default function (eleventyConfig) {
 
     // Configure Eleventy
     eleventyConfig.addPlugin(HtmlBasePlugin);
-    // Published news: match reports with `report: true`, and articles not marked `draft: true`.
+    // Published news: match reports with `report: true`, and articles with `published: true`.
     eleventyConfig.addCollection("newsPublished", (api) =>
         api.getFilteredByTag("news").filter((item) => isPublished(item.data)));
 
@@ -44,11 +51,20 @@ export default function (eleventyConfig) {
             .sort((a, b) => b.date - a.date);
     });
 
+    // The same stories oldest first, for the RSS feed: the feed plugin reverses its collection, so
+    // the feed (and its 20-item limit) starts with the newest story.
+    eleventyConfig.addCollection("rssItems", (api) => {
+        const now = new Date();
+        return api.getFilteredByTag("news")
+            .filter((item) => isPublished(item.data) && item.date <= now)
+            .sort((a, b) => a.date - b.date);
+    });
+
     eleventyConfig.addPlugin(feedPlugin, {
         type: "atom",
         outputPath: "/news/feed.xml",
         collection: {
-            name: "newsFeed",
+            name: "rssItems",
             limit: 20,
         },
         metadata: {
@@ -96,6 +112,21 @@ export default function (eleventyConfig) {
     // Tidy an article's rendered markdown:
     // - the first "# Headline": dropped if it repeats the page title (or is the "[Headline]" placeholder),
     //   otherwise shown as a headline paragraph under the banner; any later h1 becomes an h2.
+    // Lead photo: news files keep only the write-up in their text (easier to edit in the CMS). The
+    // `image` front matter (a path under /assets/images/news, or a full /assets/… path) is added back
+    // as the first picture, under the "# Headline" if there is one, so the page, the RSS feed and
+    // the members app all get it. A file that already has a picture in its text is left alone.
+    eleventyConfig.addPreprocessor("leadPhoto", "md", (data, content) => {
+        if (!(data.tags || []).includes("news") || !data.image || /!\[[^\]]*\]\(|<img\s/.test(content)) return content;
+        const src = newsPhotoPath(data.image);
+        const alt = String(data.imageAlt || "Vipers in action").replace(/[\[\]]/g, "");
+        const photo = `![${alt}](${encodeURI(src)})`;
+        const headline = content.match(/^# .*$/m);
+        return headline
+            ? content.slice(0, headline.index + headline[0].length) + "\n\n" + photo + "\n" + content.slice(headline.index + headline[0].length)
+            : photo + "\n\n" + content;
+    });
+
     eleventyConfig.addFilter("articleBody", function (html, title, squads) {
         const norm = (t) => String(t || "").replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
         let first = true;
@@ -158,22 +189,25 @@ export default function (eleventyConfig) {
     });
 
     // News tile image: the article's own image if the file exists; otherwise the first picture in the
-    // match's image folder; otherwise a photo of the squad (picked from the URL so tiles don't all match).
+    // match's image folder; otherwise a photo of the squad, or of any squad for club-wide stories
+    // (picked from the URL so tiles don't all match).
     eleventyConfig.addFilter("newsImage", function (image, squad, url) {
         const root = path.join(process.cwd(), "_src");
         const pics = (dir) => fs.existsSync(path.join(root, dir))
             ? fs.readdirSync(path.join(root, dir)).filter(f => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort()
             : [];
-        const own = image ? "/assets/images/news/" + String(image).replace(/^\//, "") : "";
+        const own = image ? newsPhotoPath(image) : "";
         if (own && fs.existsSync(path.join(root, own))) return own;
         const m = String(url || "").match(/\/news\/match\/([a-z-]+)\/([^/]+)\//);
         const dir = own ? path.posix.dirname(own) : m ? `/assets/images/news/match/${m[1]}/${m[2]}` : "";
         const inDir = dir ? pics(dir) : [];
         if (inDir.length) return dir + "/" + inDir[0];
-        const sq = pics(`/assets/images/squads/${squad}`);
+        // Club-wide stories (no squad) pick from every squad's photos
+        const squads = squad ? [squad] : fs.readdirSync(path.join(root, "/assets/images/squads")).sort();
+        const sq = squads.flatMap((s) => pics(`/assets/images/squads/${s}`).map((f) => `/assets/images/squads/${s}/${f}`));
         if (sq.length) {
             const n = [...String(url)].reduce((a, c) => a + c.charCodeAt(0), 0);
-            return `/assets/images/squads/${squad}/${sq[n % sq.length]}`;
+            return sq[n % sq.length];
         }
         return own;
     });
@@ -209,63 +243,50 @@ export default function (eleventyConfig) {
         return replacePhotoLinks(html, dir);
     });
 
-    eleventyConfig.addAsyncShortcode("section_gallery", async function (srcDir) {
+    // Match photo gallery. Photos come from the `gallery` list in the front matter (chosen in the CMS),
+    // led by the `image` photo; older reports without a list use every photo in the folder named after
+    // the page (/assets/images/news/match/<squad>/<date>/).
+    eleventyConfig.addAsyncShortcode("section_gallery", async function (srcDir, gallery, image) {
         if (!srcDir) return ""; // unpublished pages have no URL
-        // Eleventy's output folder (_site, or whatever --output says, relative or absolute)
-        const baseOutputDir = eleventyConfig.directories.output;
-
-        const tempDir = srcDir.split("/").filter((item) => item !== "content").join("/");
-        const galleryDir = "/assets/images" + tempDir;
-        const fullPath = path.join(process.cwd(), "/_src" + galleryDir);
-
-        // 1. Check if directory exists
-        if (!fs.existsSync(fullPath)) {
-            // TODO: Used for debugging - remove before deployment
-            // console.warn(`[Gallery Shortcode] Directory not found: ${fullPath}`);
-            return ``;
+        const root = path.join(process.cwd(), "_src");
+        let photos = []; // site paths, e.g. /assets/images/news/match/…/01.jpg
+        if (Array.isArray(gallery) && gallery.length) {
+            photos = [image, ...gallery].filter(Boolean).map(newsPhotoPath);
+            photos = [...new Set(photos)].filter((p) => fs.existsSync(path.join(root, p)));
+        } else {
+            const galleryDir = "/assets/images" + srcDir.split("/").filter((item) => item !== "content").join("/");
+            const fullPath = path.join(root, galleryDir);
+            if (fs.existsSync(fullPath)) {
+                photos = fs.readdirSync(fullPath).filter((file) => /\.(jpe?g|png|webp|avif)$/i.test(file))
+                    .map((file) => path.posix.join(galleryDir, file));
+            }
         }
-
-        // 2. Filter for images
-        const files = fs.readdirSync(fullPath).filter(file =>
-            /\.(jpe?g|png|webp|avif)$/i.test(file)
-        );
-
-        // 3. Handle empty directories
-        if (files.length === 0) {
-            // TODO: Used for debugging - remove before deployment
-            // console.warn(`[Gallery Shortcode] No images found in: ${fullPath}`);
-            return ``;
-        }
+        if (photos.length === 0) return "";
 
         let html = '<section class="gallery"><div class="content--wrap"><div class="gallery__grid">';
-
-        for (const [i, file] of files.entries()) {
-            const filePath = path.join(fullPath, file);
-
+        for (const [i, photo] of photos.entries()) {
             // A 600px thumbnail for the grid and a 1600px copy for the photo viewer (same as FULL_WIDTH
-            // in lib/photos.js). WebP only: every current browser shows it.
-            let metadata = await Image(filePath, {
+            // in lib/photos.js), next to where the original lives. WebP only: every current browser shows it.
+            const dir = path.posix.dirname(photo);
+            const metadata = await Image(path.join(root, photo), {
                 widths: [600, 1600],
                 formats: ["webp"],
-                outputDir: path.join(baseOutputDir, galleryDir),
-                urlPath: galleryDir,
+                outputDir: path.join(eleventyConfig.directories.output, dir),
+                urlPath: dir,
                 sharpWebpOptions: { quality: 78 },
             });
-
             const thumb = metadata.webp[0];
             const large = metadata.webp[metadata.webp.length - 1];
-
             html += `
         <a class="flourish--link gallery__item open-lightbox" href="${large.url}" data-full="${large.url}">
           <img src="${thumb.url}" 
-               alt="Photo ${i + 1} of ${files.length}" 
+               alt="Photo ${i + 1} of ${photos.length}" 
                width="${thumb.width}" 
                height="${thumb.height}" 
                style="object-fit: cover;"
                loading="lazy">
         </a>`;
         }
-
         html += '</div></div></section>';
         return html;
     });

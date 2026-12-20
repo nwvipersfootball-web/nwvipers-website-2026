@@ -1,17 +1,14 @@
 ---
-layout: page
-bodyClassName: news-article
+published: true
 title: Join our Youth Kitted squad
 subtitle: Recruitment Drive 2026
 squad: "youth-kitted"
 tags:
-- "news"
 - "youth-kitted"
 date: 2026-04-16
 image: /articles/2026-youth-recruitment.jpeg
+imageAlt: "Now Recruiting for our youth kitted squad"
 ---
-
-![Now Recruiting for our youth kitted squad]({{ image | prepend: '/assets/images/news' }})
 
 # Come and join the Youth Kitted squad
 

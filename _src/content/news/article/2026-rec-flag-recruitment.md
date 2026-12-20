@@ -1,17 +1,14 @@
 ---
-layout: page
-bodyClassName: news-article
+published: true
 title: Join our Recreational Flag Football League
 subtitle: A fun and social way to stay active, learn the game, and enjoy flag football.
 squad: false
 tags:
-- "news"
 - "mixed-flag"
 date: 2026-06-10
 image: /articles/2026-rec-flag-recruitment.png
+imageAlt: "Now Recruiting for our Recreational Flag Football"
 ---
-
-![Now Recruiting for our Recreational Flag Football]({{ image | prepend: '/assets/images/news' }})
 
 # Come and Join Our Recreational Flag Football League
 

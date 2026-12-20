@@ -41,7 +41,7 @@
           assign shown = 0
           for article in collections.newsPublished reversed
             assign articleDate = article.data.date | date: '%Y-%m-%d'
-            if articleDate < now
+            if articleDate <= now
               if tiered
                 if home and shown >= 60
                   break
@@ -70,7 +70,7 @@
           assign month = ''
           for article in collections.newsPublished reversed
             assign articleDate = article.data.date | date: '%Y-%m-%d'
-            if articleDate < now
+            if articleDate <= now
               assign thisMonth = article.data.date | date: '%B %Y'
               if thisMonth != month
                 if month != ''

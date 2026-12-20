@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # Daily rebuild, so stories dated in the future appear on their date without anyone saving.
+  # 05:00 UTC is 5am GMT / 6am BST. GitHub may start it a little late, and pauses schedules
+  # after 60 days with no activity in the repo (re-enable on the Actions tab).
+  schedule:
+    - cron: "0 5 * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:

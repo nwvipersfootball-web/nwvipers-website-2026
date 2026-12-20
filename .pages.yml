@@ -1,0 +1,214 @@
+# Pages CMS (https://pagescms.org): the editor the committee uses to add match reports and news.
+# Editors sign in at https://app.pagescms.org. Saving commits to GitHub, which rebuilds the site.
+# The opponent list comes from _src/_data/afiClubs.json: add new clubs in both places.
+# Settings the editor never needs (layout, tags, …) live in the folders' *.11tydata.json files.
+
+# One library for all site photos, so a lead photo can be a news upload or a stock squad photo
+# (squads/…). Photo fields open in the news folder.
+media:
+  - name: photos
+    label: Photos
+    input: _src/assets/images
+    output: /assets/images
+    categories: [image]
+
+content:
+  - name: matches
+    label: Match reports
+    type: collection
+    path: _src/content/news/match
+    format: yaml-frontmatter
+    # New reports go in the squad's folder, named by the match date (e.g. senior-kitted/2026-04-19.md).
+    # A second game on the same day is saved as 2026-04-19-1.md automatically.
+    filename: "/{fields.squad}/{fields.date}.md"
+    view:
+      fields: [title, squad, date, report]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: report
+        label: Published
+        type: boolean
+        default: false
+        description: Off keeps the report off the site; the game still shows on the schedule (date, opponent, score). Turn on once the write-up and photos are ready.
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "Usually 'Vipers vs. <team nickname>', e.g. Vipers vs. Rhinos"
+      - name: subtitle
+        label: Subtitle
+        type: string
+        default: Match Report
+      - name: squad
+        label: Squad
+        type: select
+        required: true
+        options:
+          values:
+              - { value: senior-kitted, label: "Senior Kitted" }
+              - { value: womens-flag, label: "Women's Flag" }
+              - { value: mixed-flag, label: "Mixed Flag" }
+              - { value: youth-kitted, label: "Youth Kitted" }
+      - name: opponent
+        label: Opponent
+        type: select
+        options:
+          values:
+              - { value: antrim-stags, label: "Antrim Stags" }
+              - { value: belfast-knights, label: "Belfast Knights" }
+              - { value: belfast-trojans, label: "Belfast Trojans" }
+              - { value: causeway-giants, label: "Causeway Giants" }
+              - { value: cill-dara-crusaders, label: "Cill Dara Crusaders" }
+              - { value: cork-admirals, label: "Cork Admirals" }
+              - { value: cork-city-outlaws, label: "Cork City Outlaws" }
+              - { value: craigavon-cowboys, label: "Craigavon Cowboys" }
+              - { value: dublin-bay-raptors, label: "Dublin Bay Raptors" }
+              - { value: dublin-city-quetzals, label: "Dublin City Quetzals" }
+              - { value: dublin-city-wolves, label: "Dublin City Wolves" }
+              - { value: dublin-rebels, label: "Dublin Rebels" }
+              - { value: dublin-red-bows, label: "Dublin Red Bows" }
+              - { value: dunboyne-wildcats, label: "Dunboyne Wildcats" }
+              - { value: edenderry-eagles, label: "Edenderry Eagles" }
+              - { value: lakeland-gators, label: "Lakeland Gators" }
+              - { value: laois-labs, label: "Laois Labs" }
+              - { value: louth-mavericks, label: "Louth Mavericks" }
+              - { value: maynooth-university-hurricanes, label: "Maynooth University Hurricanes" }
+              - { value: north-down-dragons, label: "North Down Dragons" }
+              - { value: south-dublin-panthers, label: "South Dublin Panthers" }
+              - { value: ulster-university-elks, label: "Ulster University Elks" }
+              - { value: university-college-dublin, label: "University College Dublin" }
+              - { value: university-of-limerick-vikings, label: "University of Limerick Vikings" }
+              - { value: west-dublin-rhinos, label: "West Dublin Rhinos" }
+              - { value: westmeath-minotaurs, label: "Westmeath Minotaurs" }
+              - { value: wexford-eagles, label: "Wexford Eagles" }
+      - name: type
+        label: Game type
+        type: select
+        default: league
+        options:
+          values:
+            - { value: league, label: League }
+            - { value: friendly, label: Friendly }
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: time
+        label: Kick-off time
+        type: string
+        description: 24-hour clock, e.g. 14:00
+      - name: home
+        label: Home game
+        type: boolean
+        default: false
+      - name: location
+        label: Location
+        type: string
+        description: e.g. City of Derry RFC
+      - name: result
+        label: Result
+        type: select
+        options:
+          values:
+            - { value: W, label: Win }
+            - { value: L, label: Loss }
+            - { value: D, label: Draw }
+      - name: score
+        label: Score
+        type: string
+        description: Vipers first, e.g. 21-14
+      - name: record
+        label: Season record
+        type: string
+        description: Wins-losses after this game, e.g. 3-1
+      - name: image
+        label: Lead photo
+        type: image
+        description: Shown under the headline, on news tiles and first in the gallery. Leave empty to use a photo of the squad.
+        options:
+          media: photos
+          path: _src/assets/images/news
+      - name: imageAlt
+        label: Lead photo description
+        type: string
+        description: A few words for people who can't see the photo. Leave empty for "Vipers in action".
+      - name: gallery
+        label: Gallery photos
+        type: image
+        description: Every other photo from the game. They appear in a grid under the report.
+        options:
+          media: photos
+          path: _src/assets/images/news
+          multiple: true
+      - name: body
+        label: Match report
+        type: rich-text
+        description: "Start with a headline (Heading 1), then the report. Suggested sections: Opening Overview, First Half Summary, Second Half Summary, Key Performers, Closing & Next Fixture."
+
+  - name: articles
+    label: News articles
+    type: collection
+    path: _src/content/news/article
+    format: yaml-frontmatter
+    filename: "{year}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Off keeps the article off the site. Turn on when it's ready. A published article dated in the future appears in the news lists on the morning of its date.
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle
+        type: string
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Squads
+        type: select
+        description: The squads this story is about. Pick them all for club-wide news.
+        options:
+          multiple: true
+          values:
+              - { value: senior-kitted, label: "Senior Kitted" }
+              - { value: womens-flag, label: "Women's Flag" }
+              - { value: mixed-flag, label: "Mixed Flag" }
+              - { value: youth-kitted, label: "Youth Kitted" }
+      - name: squad
+        type: string
+        hidden: true
+      - name: image
+        label: Lead photo
+        type: image
+        description: Shown under the headline and on news tiles. Leave empty to use a stock squad photo, or pick one from the squads folder.
+        options:
+          media: photos
+          path: _src/assets/images/news
+      - name: imageAlt
+        label: Lead photo description
+        type: string
+        description: A few words for people who can't see the photo.
+      - name: body
+        label: Article
+        type: rich-text
+        description: Start with a headline (Heading 1), then the article.

@@ -1,0 +1,10 @@
+{
+    "layout": "page",
+    "bodyClassName": "news-article",
+    "subtitle": "Match Report",
+    "type": "league",
+    "tags": [
+        "match",
+        "news"
+    ]
+}

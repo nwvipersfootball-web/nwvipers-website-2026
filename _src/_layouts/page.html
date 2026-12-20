@@ -8,6 +8,6 @@ bodyClassName: bodyClassName
 <section class="page-content content--wrap">
     {{ content | demoteH1 }}
 </section>
-{% section_gallery page.url %}
+{% section_gallery page.url, gallery, image %}
 {% include "section-schedule.html", squad: squad %}
 {%- endif %}

@@ -1,17 +1,14 @@
 ---
-layout: page
-bodyClassName: news-article
+published: true
 title: Join our Mixed Flag Football Team
 subtitle: Recruitment Drive 2026
 squad: "mixed-flag"
 tags:
-- "news"
 - "mixed-flag"
 date: 2026-06-04
 image: /articles/2026-mixed-flag-recruitment.png
+imageAlt: "Now Recruiting for our Mixed Flag Football Team"
 ---
-
-![Now Recruiting for our Mixed Flag Football Team]({{ image | prepend: '/assets/images/news' }})
 
 # Come and Join Our Mixed Flag Football Squad
 
