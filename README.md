@@ -35,6 +35,13 @@ Saving in Pages CMS commits to GitHub, which rebuilds the site in about 3 minute
 - Both forms have a **Published** switch, off for new entries: it sets `report` on match reports and `published` on articles
 - A story without a lead photo uses a photo of its squad (any squad for club-wide news) on its news tile
 - New opponents: add the club to `_src/_data/afiClubs.json` (and its logo) and to the opponent list in `.pages.yml`
+- Uploads get web-safe names (`rename: safe` in `.pages.yml`): no spaces or brackets. The guide asks
+  editors to make one folder per game named with the date and opponent (e.g. `2026-08-15-gators`) and
+  to pick the gallery photos in the form; the folder-name gallery fallback only applies to older reports
+- A report's file name, and so its web address, comes from the date when it's first saved. Changing the
+  date later doesn't rename it. To fix one: rename the file (`git mv`) and add the old and new addresses
+  to `_src/content/misc/redirects.11ty.js`, which leaves a page at the old address that forwards to
+  the new one. Anyone with that entry open in Pages CMS must reopen it before saving again
 - Settings every report shares (layout, tags, default subtitle) are in the `*.11tydata.json` files in the
   news folders, so the files and forms only hold what changes
 
