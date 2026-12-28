@@ -74,11 +74,5 @@
     "url": "https://reviveplus.store/",
     "logo": "/assets/images/sponsor/revive-supplements-copper-emblem-logo.png",
     "fill": false
-  },
-  {
-    "name": "Xfit",
-    "url": "https://www.xfitgymderry.com/",
-    "fill": false,
-    "svg": "xfit"
   }
 ]
