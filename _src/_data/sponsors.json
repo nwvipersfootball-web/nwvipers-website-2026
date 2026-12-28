@@ -1,12 +1,84 @@
 [
-  { "name": "Kernans", "url": "https://thekernangroup.online/", "svg": "kernans" },
-  { "name": "The Old Docks", "url": "https://www.facebook.com/theolddocks/", "svg": "the-old-docks" },
-  { "name": "Campbell's Bar", "url": "https://www.instagram.com/campbells_bar/", "svg": "campbells-bar" },
-  { "name": "George's Bar", "url": "https://www.facebook.com/georgesbarderry/", "svg": "georges-bar" },
-  { "name": "The Branch Bar", "url": "https://www.facebook.com/p/ThebranchbarGrill-61575113522652/", "svg": "the-branch" },
-  { "name": "Bread & Butter", "url": "https://www.facebook.com/breadbuttermaydown/", "svg": "bread-n-butter" },
-  { "name": "Paolos Pizzas", "url": "https://www.paolospizzas.com/", "svg": "paolos-pizzas" },
-  { "name": "Pickled Duck", "url": "https://www.facebook.com/pickledduckcafe/?locale=en_GB", "svg": "the-pickled-duck" },
-  { "name": "Wee Derry Shot", "url": "https://weederryshot.com/", "logo": "/assets/images/sponsor/logo_Wee-Derry-Shot.png", "fill": true },
-  { "name": "Xfit", "url": "https://www.xfitgymderry.com/", "svg": "xfit" }
+  {
+    "name": "Kernans",
+    "url": "https://kernans.ie/",
+    "fill": false,
+    "svg": "kernans"
+  },
+  {
+    "name": "Yu To Go",
+    "url": "https://yutogo.app/",
+    "logo": "/assets/images/sponsor/images-2.png",
+    "fill": true
+  },
+  {
+    "name": "Carrowreagh LTD",
+    "url": "https://www.facebook.com/profile.php?id=61591354915750&locale=en_GB",
+    "logo": "/assets/images/sponsor/carrowreagh-ltd-white.png",
+    "fill": false
+  },
+  {
+    "name": "The Trophy Cabin",
+    "url": "https://www.facebook.com/p/The-Trophy-Cabin-61568983133417/?locale=en_GB",
+    "logo": "/assets/images/sponsor/the-trophy-cabin-white.png",
+    "fill": false
+  },
+  {
+    "name": "The Old Docks",
+    "url": "https://www.facebook.com/theolddocks/",
+    "fill": false,
+    "svg": "the-old-docks"
+  },
+  {
+    "name": "Campbell's Bar",
+    "url": "https://www.instagram.com/campbells_bar/",
+    "fill": false,
+    "svg": "campbells-bar"
+  },
+  {
+    "name": "George's Bar",
+    "url": "https://www.facebook.com/georgesbarderry/",
+    "fill": false,
+    "svg": "georges-bar"
+  },
+  {
+    "name": "The Branch Bar",
+    "url": "https://www.facebook.com/p/ThebranchbarGrill-61575113522652/",
+    "logo": "/assets/images/sponsor/the-branch-white.png",
+    "fill": false,
+    "svg": "the-branch"
+  },
+  {
+    "name": "Bread & Butter",
+    "url": "https://www.facebook.com/breadbuttermaydown/",
+    "logo": "/assets/images/sponsor/bread-and-butter-white-and-gold.png",
+    "fill": false,
+    "svg": "bread-n-butter"
+  },
+  {
+    "name": "Fuel Strong Project",
+    "url": "https://www.fuelstrongproject.co.uk/",
+    "logo": "/assets/images/sponsor/fuelstrong-project-white-logo.png",
+    "fill": false,
+    "svg": "paolos-pizzas"
+  },
+  {
+    "name": "Pickled Duck",
+    "url": "https://www.facebook.com/pickledduckcafe/?locale=en_GB",
+    "logo": "/assets/images/sponsor/the-pickled-duck-white.png",
+    "fill": false,
+    "svg": "the-pickled-duck"
+  },
+  {
+    "name": "Revive+",
+    "url": "https://reviveplus.store/",
+    "logo": "/assets/images/sponsor/revive-supplements-copper-emblem-logo.png",
+    "fill": false
+  },
+  {
+    "name": "Xfit",
+    "url": "https://www.xfitgymderry.com/",
+    "fill": false,
+    "svg": "xfit"
+  }
 ]
