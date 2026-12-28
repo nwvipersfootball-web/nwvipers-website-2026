@@ -25,7 +25,7 @@ npm run build:11ty
 The site uses a static site generator called 11ty. Content is written in [Markdown](https://www.markdownguide.org/basic-syntax/) and stored in the `_src/content` directory. The site is automatically deployed via [GitHub Actions](https://docs.github.com/en/actions) whenever `main` changes.
 
 ## Editing with Pages CMS
-Match reports and news articles can be added and edited with forms in [Pages CMS](https://app.pagescms.org)
+Match reports, news articles and sponsors can be added and edited with forms in [Pages CMS](https://app.pagescms.org)
 instead of editing files. Its settings are in `.pages.yml` (the forms, their dropdowns and where photos go).
 Saving in Pages CMS commits to GitHub, which rebuilds the site in about 3 minutes.
 
@@ -44,6 +44,11 @@ Saving in Pages CMS commits to GitHub, which rebuilds the site in about 3 minute
   the new one. Anyone with that entry open in Pages CMS must reopen it before saving again
 - Settings every report shares (layout, tags, default subtitle) are in the `*.11tydata.json` files in the
   news folders, so the files and forms only hold what changes
+- **Sponsors** is one list (`_src/_data/sponsors.json`), shown in that order in the sponsors strip on every page.
+  New sponsors get an uploaded logo (in `_src/assets/images/sponsor/`), shown whole on the dark tile, or
+  cropped to fill it with "Logo fills the tile"; with no logo the tile shows the name. The original sponsors
+  use hand-made SVGs (`svg`, a hidden field naming the file in `_src/_includes/sponsor-logos/`, coloured in
+  `css/patterns/sponsors.css`); the form leaves those alone. Removing a sponsor from the list leaves its files
 
 ## Adding a Match
 Match reports are stored in the `_src/content/news/match/[squad]/` directory. They are named in the format `YYYY-MM-DD.md`. In the case of multiple matches on the same day use `YYYY-MM-DD-1.md`, `YYYY-MM-DD-2.md`, etc. The content of the file is as follows:

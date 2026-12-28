@@ -213,3 +213,37 @@ content:
         label: Article
         type: rich-text
         description: Start with a headline (Heading 1), then the article.
+
+  - name: sponsors
+    label: Sponsors
+    type: file
+    path: _src/_data/sponsors.json
+    format: json
+    list: true
+    # The order here is the order on the site. The original sponsors use hand-made logos (svg),
+    # which the form leaves alone; new sponsors get an uploaded logo.
+    fields:
+      - name: name
+        label: Sponsor
+        type: string
+        required: true
+      - name: url
+        label: Website
+        type: string
+        required: true
+        description: Their website, Facebook or Instagram page, e.g. https://www.example.com/
+      - name: logo
+        label: Logo
+        type: image
+        description: A PNG with a see-through background works best, ideally a white or light version of the logo (the tiles are dark). Leave empty to show the sponsor's name.
+        options:
+          media: photos
+          path: _src/assets/images/sponsor
+      - name: fill
+        label: Logo fills the tile
+        type: boolean
+        default: false
+        description: Turn on for a logo on its own coloured background, so it fills the tile instead of sitting in the middle. The edges may be cropped.
+      - name: svg
+        type: string
+        hidden: true
