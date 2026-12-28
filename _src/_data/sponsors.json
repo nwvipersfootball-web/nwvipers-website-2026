@@ -67,5 +67,11 @@
     "url": "https://reviveplus.store/",
     "logo": "/assets/images/sponsor/revive-supplements-copper-emblem-logo.png",
     "fill": false
+  },
+  {
+    "name": "Fuel Strong Project",
+    "url": "https://www.fuelstrongproject.co.uk/",
+    "logo": "/assets/images/sponsor/fuelstrong-project-white-logo.png",
+    "fill": false
   }
 ]
