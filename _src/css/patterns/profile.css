@@ -54,6 +54,7 @@
 
 .about__officer {
     display: grid;
+    align-content: start; /* names stay under the role when a card beside it is taller */
     gap: 6px;
     padding: var(--core--spacing-lg) var(--core--spacing-xl);
     border: 1px solid var(--core--color-ui-neutral-n030);
@@ -288,6 +289,56 @@
 
 @container contentWrap (max-width: 600px) {
     .squad__join__details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Squad coaches: the head coach and coordinators in cards, the position coaches listed by unit beneath */
+.squad__coaches {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.squad__staff {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--core--spacing-xl);
+    margin-top: var(--core--spacing-xl);
+}
+
+.page-content h3.squad__staff__title {
+    margin: 0 0 var(--core--spacing-xs);
+    font: var(--sem--typo-label-md);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--core--color-ui-neutral-n099);
+}
+
+.squad__staff__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        gap: 2px;
+        padding: var(--core--spacing-sm) 0;
+        border-bottom: 1px solid var(--core--color-ui-neutral-n030);
+    }
+
+    .about__role {
+        text-transform: none;
+        letter-spacing: 0;
+    }
+}
+
+.squad__staff__name {
+    font: var(--sem--typo-body-md);
+    color: var(--core--color-ui-neutral-n099);
+}
+
+@container contentWrap (max-width: 600px) {
+    .squad__coaches,
+    .squad__staff {
         grid-template-columns: 1fr;
     }
 }

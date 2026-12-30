@@ -5,6 +5,7 @@
     join:    { training, games, bring, fees, note }   (any can be left out; "TBC" shows as to be confirmed)
     extra:   { title, text }                          optional box (e.g. rec flag)
     coaches: [{ role, name }]
+    coachesSeason: the season the coaches are listed for, e.g. "2027"
     history: [{ year, title, text }], newest first
     learn:   link to a Learn page
   The gallery and fixtures follow from the page layout.
@@ -57,11 +58,33 @@
 
 {%- if coaches %}
 <h2 id="coaches">Coaches</h2>
+{%- if coachesSeason %}
+<p class="squad__coaches__season">The coaching team for the {{ coachesSeason }} season.</p>
+{%- endif %}
+{%- comment %} lead: true coaches (head coach, coordinators) get cards; the rest are listed under their group (Offence, Defence, …). names: [] for shared roles {%- endcomment %}
+{%- assign leads = coaches | where: "lead", true %}
+{%- if leads.size > 0 %}
 <ul class="about__officers squad__coaches">
-    {%- for person in coaches %}
-    <li class="about__officer"><span class="about__role">{{ person.role }}</span><span class="about__name">{{ person.name }}</span></li>
+    {%- for person in leads %}
+    <li class="about__officer"><span class="about__role">{{ person.role }}</span><span class="about__name">{% if person.names %}{{ person.names | join: "<br>" }}{% else %}{{ person.name }}{% endif %}</span></li>
     {%- endfor %}
 </ul>
+{%- endif %}
+{%- assign groups = coaches | map: "group" | compact | uniq %}
+{%- if groups.size > 0 %}
+<div class="squad__staff">
+    {%- for group in groups %}
+    <div class="squad__staff__group">
+        <h3 class="squad__staff__title">{{ group }}</h3>
+        <ul class="squad__staff__list">
+            {%- for person in coaches %}{% if person.group == group %}{% unless person.lead %}
+            <li><span class="about__role">{{ person.role }}</span><span class="squad__staff__name">{% if person.names %}{{ person.names | join: ", " }}{% else %}{{ person.name }}{% endif %}</span></li>
+            {%- endunless %}{% endif %}{% endfor %}
+        </ul>
+    </div>
+    {%- endfor %}
+</div>
+{%- endif %}
 {%- endif %}
 
 {%- if history %}
