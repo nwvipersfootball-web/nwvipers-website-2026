@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 title: Northwest Vipers Announce Partnership with FuelStrong Project
 subtitle: >-
   Supporting player nutrition, performance and preparation across all four
